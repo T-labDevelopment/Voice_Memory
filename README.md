@@ -1,15 +1,21 @@
-# Voice_Memory — 主開発：ESP32 T-Display Rev.A
+# Voice_Memory — 主開発：ESP32 T-Display V2
 
-**2026-11-25時点の主開発対象はESP32 T-Display 16MB版。** CH32V003 v1/v2は履歴として保持します。設計世代や製造用スナップショットは上書きせず区別します。
+**2026-11-29：現在のESP32 T-Display（16MiB）構成を「VoiceMemory ESP32 V2」と命名。** 既存のCH32V003系v1/v2と混同しないよう、部品表と調達計画をESP32版専用ディレクトリに管理します。既存のKiCad・Gerber製造原本は変更しません。
 
-- [2026-11-25 00:46 Gerber受領・差し替え確認（PCB(2).zipを発注用正本とする）](releases/esp32-tdisplay-orderfiles-check-2026-11-25/ORDER_STATUS_JA.md)
-- [2026-11-25 00:39 KiCad設計正本](hardware/source-archives/tdisplay-order-candidate-2026-11-25/VoiceMemory_TDisplay-2026-11-25_003943.zip)
-- [2026-11-24 23:41 発注前GPIO検証版](releases/esp32-tdisplay-preorder-pin-audit-2026-11-24/README.md)
-- [2026-11-24 旧Prototype発注データ](releases/esp32-tdisplay-prototype-ordered-2026-11-24/README.md)
+## ESP32 V2 試作部品調達
+- [ESP32 V2 部品調達計画（Excel・編集可能）](hardware/esp32_v2/prototype_procurement_2026-11-29/VoiceMemory_ESP32_V2_Prototype_Procurement_2026-11-29.xlsx)
+- [BOM（CSV・KiCad基板抽出）](hardware/esp32_v2/prototype_procurement_2026-11-29/VoiceMemory_ESP32_V2_BOM_2026-11-29.csv)
+- [調達先・照合事項](hardware/esp32_v2/prototype_procurement_2026-11-29/VoiceMemory_ESP32_V2_Procurement_2026-11-29.md)
+- [試作構成V2の管理記録](releases/esp32-v2-prototype-bom-2026-11-29/README.md)
+
+## 製造基準・履歴
+- [2026-11-25 発注Gerber受領・検証](releases/esp32-tdisplay-orderfiles-check-2026-11-25/ORDER_STATUS_JA.md)
+- [2026-11-25 00:39 KiCad設計原本](hardware/source-archives/tdisplay-order-candidate-2026-11-25/VoiceMemory_TDisplay-2026-11-25_003943.zip)
+- [発注用Gerber正本 PCB(2).zip](hardware/source-archives/tdisplay-order-candidate-2026-11-25/PCB(2).zip)
+- [2026-11-24 23:41 GPIO検証版](releases/esp32-tdisplay-preorder-pin-audit-2026-11-24/README.md)
+- [2026-11-24 旧Prototype設計](releases/esp32-tdisplay-prototype-ordered-2026-11-24/README.md)
 - [旧CH32V003版の製造履歴](releases/v2-manufacturing-approved-2026-11-11/README.md)
 
-**発注用Gerber正本：** [PCB(2).zip](hardware/source-archives/tdisplay-order-candidate-2026-11-25/PCB(2).zip)（SHA-256は[検査記録](releases/esp32-tdisplay-orderfiles-check-2026-11-25/GERBER_MANIFEST_2026-11-25.json)に記載）。前に受領した `PCB(1).zip` は空であり**使用禁止**。
+JLCPCB注文済みPCBは5枚・青色・厚1.2mm（ユーザー指定）で、2026-11-25付の支払い済み画面を確認。製造用データと注文内容の履歴を固定し、ESP32 V2命名によってPCB・回路図・Gerber自体は変更しません。
 
-**2026-11-25 00:56:43 JSTのJLCPCB注文画面で、PCB 5枚・基板代US$2.00・送料US$1.00・合計US$3.00の「支払い済み」および「レビュー」工程を確認。** 基板厚1.2mmはユーザー指定の注文条件で、画像単独では独立照合できません。注文番号は公開リポジトリに掲載しません。KiCad設計ファイルやGerberそのものの厚み設定は変更していません。基板認識寸法はGerberジョブファイル上80.06×100.05mmであり、見積価格・CAM外形・取付穴は注文画面で確認してください。
-
-Git作業ブランチで管理し、`main`へは指示なく統合しません。
+`main`への統合は許可があるまで実施しません。

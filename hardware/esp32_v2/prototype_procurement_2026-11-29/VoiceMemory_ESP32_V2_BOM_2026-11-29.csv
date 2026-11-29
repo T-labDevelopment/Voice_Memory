@@ -1,0 +1,28 @@
+﻿分類,回路定数,参照番号,フットプリント,1台必要数,5台必要数,予備数_1台,予備数_5台,推奨店舗,販売コード,調達候補,最小包装入数,確認済み包装価格円,確認状況,出典URL,注意点
+MCU,TDisplay_ESP32_16MiB,MOD1,VoiceMemory_TDisplay:TTGO-T-Display,1,5,0,0,AliExpress/TENSTAR,1005006860890245,TENSTAR T-Display ESP32-D0WD / CH9102 / 16MB,1,,要確認,https://www.aliexpress.com/item/1005006860890245.html,初代T-Display互換24pin/搭載16MB/基板電池端子極性を入手実物で確認。S3版は不可
+RJ45,RJ45_8P8C,"J1,J2",Voice_Memory:RJ45_8P8C_THT_15.91x15.10,2,10,1,1,未確定,,RJ45 8P8C THT（指定寸法優先）,1,,要適合品特定,,信号端子1.02mm間隔/千鳥1.78mm、位置決め穴φ3.20mm・中心距離12.70mm。秋月7810-8P8Cは別穴配置のため未承認
+オペアンプ,MCP6002-I/P,U4,Package_DIP:DIP-8_W7.62mm,1,5,1,1,マルツ,2708698,Microchip MCP6002-I/P PDIP8,1,,在庫要確認,https://www.marutsu.co.jp/pc/i/2708698/,店頭在庫なしと表示、取寄せ可否・価格は要照会。秋月MCP6002-E/P(130011)は同系統DIP8だが現在入荷未定
+フォトMOS,TLP592A(F),U3,Package_DIP:DIP-6_W7.62mm,1,5,1,1,秋月電子,116316,Toshiba TLP592A(F) DIP6（10個入）,10,600,販売品確認,https://akizukidenshi.com/catalog/g/g116316/,ピン1/2 LED、4/6接点、3/5未接続。10個単位販売
+リレー,AZ8462-3,K1,VoiceMemory_TDisplay:Relay_Zettler_AZ8462_DIP8,1,5,1,1,秋月電子,118012,Zettler AZ8462-3 3V 2回路C接点,1,180,販売品確認,https://akizukidenshi.com/catalog/g/g118012/,秋月で在庫あり、在庫限り表示あり。3Vコイルを3V3供給で動かす設計のため温度・通電条件を実測
+タクトSW,TVGP01-G73BB(12mm),"SW1,SW2,SW3,SW4,SW5,SW6",VoiceMemory_TDisplay:SW_PUSH-12mm,6,30,1,2,秋月電子,112226,TVGP01-G73BB（キャップなし、12mm）,1,20,形状要照合,https://akizukidenshi.com/catalog/g/g112226/,12.5×5.0mmの4脚配列・高さを現品で照合。キャップ付き黒109826は30円
+ダイオード,1N4148,D1,Diode_SMD:D_SOD-123,1,5,1,2,秋月電子,116985,1N4148W SOD-123（40個入）,40,160,販売品確認,https://akizukidenshi.com/catalog/g/g116985/,回路値は1N4148だがフットプリントはSOD-123。THT品1N4148は使用不可。方向に注意
+トランジスタ,2SC1815,"Q1,Q2",Package_TO_SOT_THT:TO-92_Inline,2,10,1,2,秋月電子,117089,JCET 2SC1815 TO-92（20個入）,20,100,販売品確認,https://akizukidenshi.com/catalog/g/g117089/,メーカーごとにE/C/B端子順が違う可能性。基板のTO-92_Inlineパッド番号と実品照合
+半固定抵抗,10k,RV2,Potentiometer_THT:Potentiometer_Runtron_RM-065_Vertical,1,5,1,1,マルツ,60903,RM-065-103 10kΩ 縦型,1,43,形状要照合,https://www.marutsu.co.jp/pc/i/60903/,Runtron RM-065_Verticalフットプリントの3端子位置を現品と照合
+コンデンサ,100nF,C21,Capacitor_SMD:C_0805_2012Metric,1,5,1,3,秋月/千石（未特定）,,100nF MLCC 2012(0805),1,,型番選定待ち,https://akizukidenshi.com/catalog/c/ccapacitr/,X7R/X5R、耐圧10V以上を目安。容量精度/温特を選択
+コンデンサ,100uF/16V,C23,Capacitor_THT:CP_Radial_D5.0mm_P2.00mm,1,5,1,2,秋月電子,110271,"ルビコン 16PX100MEFC5X11 (径5mm,ピッチ2mm)",1,10,販売品確認,https://akizukidenshi.com/catalog/g/g110271/,極性、径5mm、ピッチ2.0mm、105°Cを確認
+コンデンサ,10nF,C15,Capacitor_SMD:C_0805_2012Metric,1,5,1,3,秋月/千石（未特定）,,10nF MLCC 2012(0805),1,,型番選定待ち,https://akizukidenshi.com/catalog/c/ccapacitr/,X7R/X5R、耐圧10V以上を目安。容量精度/温特を選択
+コンデンサ,10uF,"C18,C20",Capacitor_SMD:C_0805_2012Metric,2,10,1,3,秋月/千石（未特定）,,10uF MLCC 2012(0805),1,,型番選定待ち,https://akizukidenshi.com/catalog/c/ccapacitr/,10uFはDCバイアス・容量低下を確認
+コンデンサ,1uF,"C11,C19",Capacitor_SMD:C_1206_3216Metric,2,10,1,3,秋月/千石（未特定）,,1uF MLCC 3216(1206),1,,型番選定待ち,https://akizukidenshi.com/catalog/c/ccapacitr/,X7R/X5R、耐圧10V以上を目安。容量精度/温特を選択
+コンデンサ,22nF,C16,Capacitor_SMD:C_0805_2012Metric,1,5,1,3,秋月/千石（未特定）,,22nF MLCC 2012(0805),1,,型番選定待ち,https://akizukidenshi.com/catalog/c/ccapacitr/,X7R/X5R、耐圧10V以上を目安。容量精度/温特を選択
+コンデンサ,4.7nF,C12,Capacitor_SMD:C_0805_2012Metric,1,5,1,3,秋月/千石（未特定）,,4.7nF MLCC 2012(0805),1,,型番選定待ち,https://akizukidenshi.com/catalog/c/ccapacitr/,X7R/X5R、耐圧10V以上を目安。容量精度/温特を選択
+コンデンサ,47nF,C14,Capacitor_SMD:C_0805_2012Metric,1,5,1,3,秋月/千石（未特定）,,47nF MLCC 2012(0805),1,,型番選定待ち,https://akizukidenshi.com/catalog/c/ccapacitr/,X7R/X5R、耐圧10V以上を目安。容量精度/温特を選択
+抵抗,0,R18,Resistor_SMD:R_0805_2012Metric,1,5,1,3,秋月/千石（未特定）,,"0 チップ抵抗 2012(0805), 1/8W以上",1,,型番選定待ち,https://akizukidenshi.com/catalog/c/cchipreg/,必ず2012(0805)で調達。1608(0603)は寸法不適合。0Ωは0Ωチップジャンパ
+抵抗,100k,"R12,R14,R15,R28,R29",Resistor_SMD:R_0805_2012Metric,5,25,1,3,秋月/千石（未特定）,,"100k チップ抵抗 2012(0805), 1/8W以上",1,,型番選定待ち,https://akizukidenshi.com/catalog/c/cchipreg/,必ず2012(0805)で調達。1608(0603)は寸法不適合。0Ωは0Ωチップジャンパ
+抵抗,10k,"R4,R5,R10,R17,R19,R27",Resistor_SMD:R_0805_2012Metric,6,30,1,3,秋月/千石（未特定）,,"10k チップ抵抗 2012(0805), 1/8W以上",1,,型番選定待ち,https://akizukidenshi.com/catalog/c/cchipreg/,必ず2012(0805)で調達。1608(0603)は寸法不適合。0Ωは0Ωチップジャンパ
+抵抗,1k,"R8,R22",Resistor_SMD:R_0805_2012Metric,2,10,1,3,秋月/千石（未特定）,,"1k チップ抵抗 2012(0805), 1/8W以上",1,,型番選定待ち,https://akizukidenshi.com/catalog/c/cchipreg/,必ず2012(0805)で調達。1608(0603)は寸法不適合。0Ωは0Ωチップジャンパ
+抵抗,2.2k,"R20,R21",Resistor_SMD:R_0805_2012Metric,2,10,1,3,秋月/千石（未特定）,,"2.2k チップ抵抗 2012(0805), 1/8W以上",1,,型番選定待ち,https://akizukidenshi.com/catalog/c/cchipreg/,必ず2012(0805)で調達。1608(0603)は寸法不適合。0Ωは0Ωチップジャンパ
+抵抗,22k,R6,Resistor_SMD:R_0805_2012Metric,1,5,1,3,秋月/千石（未特定）,,"22k チップ抵抗 2012(0805), 1/8W以上",1,,型番選定待ち,https://akizukidenshi.com/catalog/c/cchipreg/,必ず2012(0805)で調達。1608(0603)は寸法不適合。0Ωは0Ωチップジャンパ
+抵抗,330,R13,Resistor_SMD:R_0805_2012Metric,1,5,1,3,秋月/千石（未特定）,,"330 チップ抵抗 2012(0805), 1/8W以上",1,,型番選定待ち,https://akizukidenshi.com/catalog/c/cchipreg/,必ず2012(0805)で調達。1608(0603)は寸法不適合。0Ωは0Ωチップジャンパ
+抵抗,4.7k,R7,Resistor_SMD:R_0805_2012Metric,1,5,1,3,秋月/千石（未特定）,,"4.7k チップ抵抗 2012(0805), 1/8W以上",1,,型番選定待ち,https://akizukidenshi.com/catalog/c/cchipreg/,必ず2012(0805)で調達。1608(0603)は寸法不適合。0Ωは0Ωチップジャンパ
+抵抗,47k,"R9,R16",Resistor_SMD:R_0805_2012Metric,2,10,1,3,秋月/千石（未特定）,,"47k チップ抵抗 2012(0805), 1/8W以上",1,,型番選定待ち,https://akizukidenshi.com/catalog/c/cchipreg/,必ず2012(0805)で調達。1608(0603)は寸法不適合。0Ωは0Ωチップジャンパ
+抵抗,820,R11,Resistor_SMD:R_0805_2012Metric,1,5,1,3,秋月/千石（未特定）,,"820 チップ抵抗 2012(0805), 1/8W以上",1,,型番選定待ち,https://akizukidenshi.com/catalog/c/cchipreg/,必ず2012(0805)で調達。1608(0603)は寸法不適合。0Ωは0Ωチップジャンパ
