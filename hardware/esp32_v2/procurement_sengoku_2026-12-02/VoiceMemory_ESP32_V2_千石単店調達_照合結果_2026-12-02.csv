@@ -1,0 +1,12 @@
+﻿分類,Ref,定数,参考コード,サイズ,1台必要,5台必要,千石採用候補型番,店舗,適合判定,購入単位,参考税込価格(円),商品URL,注意・未確定事項
+抵抗,R18,0Ω,000,0805 / 2012,1,5,KOA RK73Z2ATTD,千石電商,掲載品・物理値適合,10個/組,53,https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=EEHD-57HU,裏面実装。実店舗のリアルタイム在庫は未確認
+抵抗,R13,330Ω,331,0805 / 2012,1,5,KOA RK73B2ATTD331J,千石電商,掲載品・物理値適合,10個/組,53,https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=EEHD-57BM,±5%、1/8W。元マルツ案の±1%から公差変更
+抵抗,R11,820Ω,821,0805 / 2012,1,5,KOA RK73B2ATTD821J,千石電商,掲載品・物理値適合,10個/組,53,https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=EEHD-57BX,±5%、1/8W。元マルツ案の±1%から公差変更
+抵抗,"R20,R21",2.2kΩ,222,0805 / 2012,2,10,KOA RK73B2ATTD222J,千石電商,掲載品・物理値適合,10個/組,53,https://www.sengoku.co.jp/mod/sgk_cart/search.php?cid=3328&maker=KOA,±5%、1/8W。元マルツ案の±1%から公差変更
+抵抗,"R9,R16",47kΩ,473,0805 / 2012,2,10,KOA RK73B2ATTD473J,千石電商,掲載品・物理値適合,10個/組,53,https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=EEHD-57CK,±5%、1/8W。元マルツ案の±1%から公差変更
+コンデンサ,C12,4.7nF,472,0805 / 2012,1,5,Murata GRM2195C1H472JA01D,千石電商,掲載品・物理値適合,1個/10個組,32,https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=EEHD-5PLP,50V、C0G、±5%。元X7Rより温度特性は良好
+コンデンサ,C15,10nF,103,0805 / 2012,1,5,Murata GRM2195C1H103JA01D,千石電商,掲載品・物理値適合,1個/10個組,32,https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=EEHD-5PLR,50V、C0G、±5%
+コンデンサ,C16,22nF,223,0805 / 2012,1,5,Murata GRM21B5C1H223JA01L,千石電商,掲載品・物理値適合,1個/10個組,32,https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=EEHD-5S3S,50V、C0G、±5%
+コンデンサ,C14,47nF,473,0805 / 2012,1,5,Murata GRM2191X1A473JA01D,千石電商,仕様変更・要判断,1個/10個組,32,https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=EEHD-5PLS,掲載は10V・SL・±5%。元候補50V・X7Rとは異なる。未承認代替品
+コンデンサ,C21,100nF,104,0805 / 2012,1,5,Murata GRM21B1X1A104JA01L,千石電商,仕様変更・要判断,1個/10個組,32,https://www.sengoku.co.jp/mod/sgk_cart/detail.php?code=EEHD-5PLU,掲載は10V・SL・±5%。元候補50V・X7Rとは異なる。未承認代替品
+コンデンサ,"C11,C19",1µF,105,1206 / 3216,2,10,該当品未発見,千石電商,未確定・購入不可,—,,https://www.sengoku.co.jp/mod/sgk_cart/search.php?cid=4440,50V・X7R・1206の適合品を未確認。1608/1005へのサイズ変更、WIMA 2824使用は禁止
