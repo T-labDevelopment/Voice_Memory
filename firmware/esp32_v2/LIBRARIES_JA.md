@@ -2,7 +2,7 @@
 2026-12-04 / v0.4.3-splash-pilot
 
 ## 固定開発環境
-Arduino IDE 2.3.11、Espressif Arduino ESP32 Core 3.3.13、Classic ESP32 T-Display、16MiB Flash。Core更新中（ユーザー報告）。インストール完了・コンパイル成功は未確認。
+Arduino IDE 2.3.11、Espressif Arduino ESP32 Core 4.0.0（推奨、完全一致強制なし）、Classic ESP32 T-Display、16MiB Flash。旧3.3系も互換性検証対象。実コンパイル未確認。
 
 ## 追加ライブラリ（導入順）
 | ライブラリ | バージョン | ZIP | サイズ（byte） |
@@ -22,3 +22,6 @@ Arduino IDEを終了し、各ZIPを展開。各ライブラリのルートに li
 
 ## 管理方針
 依存情報と取得先、アップロードZIPの実測ハッシュをGitで管理する。外部ライブラリ本体のZIPは今回の情報追記ではコミットしない。既存の Build-Verify.ps1 の指定バージョンは変更しない。ファームウェア、GPIO、パーティション、ハードウェア、旧CH32版は変更なし。mainへの統合なし。
+
+## v0.4.4 更新
+Coreとライブラリの指定バージョンは推奨・再現用とし、番号の不一致のみではビルドを拒絶しない。実際のAPI互換性は別途検証する。

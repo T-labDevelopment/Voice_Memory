@@ -31,8 +31,11 @@ See [連続録再エンジン検証仕様](V0_3_0_AUDIO_ENGINE_JA.md). v0.2.0 hi
 ## Current: v0.4.2 integrated pilot
 [Verification status and remaining gates](V0_4_2_VERIFICATION_JA.md), [operating and bench instructions](V0_4_0_INTEGRATED_PILOT_JA.md), [compile-only helper](Build-Verify.ps1). All requested functional areas have pilot code, not a verified production release. Host policy tests PASS; Arduino compile and hardware tests pending. Arduino IDE 2.3.11 / core 3.3.13 unchanged. The corrected partitions.csv reserves boot_app0 space; recording bank addresses unchanged.
 
-## Current: v0.4.3-splash-pilot
+## v0.4.3-splash-pilot
 [Startup logo and bench test notes](V0_4_3_SPLASH_JA.md). Compile / physical validation pending. Earlier version descriptions are historical.
 
 ## Fixed Arduino library dependencies
 [ライブラリ管理情報・導入手順](LIBRARIES_JA.md) / [依存バージョン・ZIP SHA-256](libraries.lock.json). All three uploaded ZIPs passed archive CRC and library.properties version checks on 2026-12-04. Firmware code unchanged; actual installation and compile remain pending.
+
+## Current: v0.4.4-core-flex-pilot
+Arduino IDE 2.3.11, recommended stable ESP32 Core 4.0.0; version equality guard removed, Classic ESP32 target guard retained. 3.3.x and 4.x are compatibility test targets, not verified builds. See [current environment and change notes](V0_4_4_CORE_FLEX_JA.md). Previous version-specific environment instructions are historical. Library recommendations and recording layout unchanged.

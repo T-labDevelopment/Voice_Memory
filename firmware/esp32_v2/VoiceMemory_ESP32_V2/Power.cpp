@@ -10,7 +10,11 @@ void begin(){state=Usb::Unknown;candidate=Usb::Unknown;stable=0;last=millis()-25
 void update(){
   const auto now=millis();if(uint32_t(now-last)<250)return;last=now;
   analogReadResolution(12);analogSetPinAttenuation(Board::USB_ADC,ADC_11db);
-  mv=analogReadMilliVolts(Board::USB_ADC);
+  // Core 3.x returns unsigned millivolts, 4.x returns signed millivolts.
+  const auto reading=analogReadMilliVolts(Board::USB_ADC);
+  const int64_t measured=static_cast<int64_t>(reading);
+  if(measured<0){state=Usb::Unknown;candidate=Usb::Unknown;stable=0;mv=0;return;}
+  mv=static_cast<uint32_t>(measured);
   const Usb u=mv>=AppConfig::UsbPresentMv?Usb::Present:mv<=AppConfig::UsbAbsentMv?Usb::Absent:Usb::Unknown;
   if(u!=candidate){candidate=u;stable=0;state=Usb::Unknown;}
   if(stable<3)++stable;if(stable>=3)state=candidate;

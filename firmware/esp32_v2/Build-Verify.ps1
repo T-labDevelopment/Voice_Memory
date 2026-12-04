@@ -1,11 +1,15 @@
 param(
   [string]$ArduinoCli = "arduino-cli",
+  [string]$Fqbn = "esp32:esp32:lilygo_t_display:FlashSize=16M,PartitionScheme=huge_app",
   [string]$BuildDir = (Join-Path $env:TEMP "VoiceMemory_ESP32_V2_build")
 )
 $ErrorActionPreference = "Stop"
 $sketch = Join-Path $PSScriptRoot "VoiceMemory_ESP32_V2"
 if (!(Test-Path (Join-Path $sketch "partitions.csv"))) { throw "Missing partitions.csv" }
 # This script compiles only. It never flashes, erases, installs or upgrades packages.
+& $ArduinoCli core list
+if ($LASTEXITCODE -ne 0) { throw "arduino-cli core list failed" }
+Write-Host "Recommended ESP32 Core: 4.0.0 (version mismatch is not fatal)"
 $libs = & $ArduinoCli lib list
 if ($LASTEXITCODE -ne 0) { throw "arduino-cli lib list failed" }
 foreach ($pair in @(
@@ -14,11 +18,11 @@ foreach ($pair in @(
   @{Name="Adafruit BusIO"; Version="1.17.4"}
 )) {
   $pattern = "^" + [regex]::Escape($pair.Name) + "\s+" + [regex]::Escape($pair.Version) + "(\s|$)"
-  if (!($libs | Where-Object { $_ -match $pattern })) { throw ("Install exact library: " + $pair.Name + " " + $pair.Version) }
+  if (!($libs | Where-Object { $_ -match $pattern })) { Write-Warning ("Recommended library: " + $pair.Name + " " + $pair.Version + "; actual build will check availability and API compatibility") }
 }
 New-Item -ItemType Directory -Force -Path $BuildDir | Out-Null
 $log = Join-Path $BuildDir "compile.log"
-& $ArduinoCli compile --fqbn "esp32:esp32:esp32:FlashSize=16M,PartitionScheme=huge_app" --build-path $BuildDir --warnings all $sketch 2>&1 | Tee-Object -FilePath $log
+& $ArduinoCli compile --fqbn $Fqbn --build-path $BuildDir --warnings all $sketch 2>&1 | Tee-Object -FilePath $log
 if ($LASTEXITCODE -ne 0) { throw "Build failed: see compile.log" }
 $bin = Join-Path $BuildDir "VoiceMemory_ESP32_V2.ino.partitions.bin"
 if (!(Test-Path $bin)) { throw "Partition binary missing" }

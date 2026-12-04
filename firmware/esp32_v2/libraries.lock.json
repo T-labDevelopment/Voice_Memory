@@ -1,14 +1,21 @@
 {
   "schema": 1,
   "date": "2026-12-04",
-  "firmware": "0.4.3-splash-pilot",
-  "firmware_baseline": "979a89d4e4fea117fb4da88e0a704e65ef5ea883",
+  "firmware": "0.4.4-core-flex-pilot",
+  "firmware_baseline": "616a14f4919b43e0413f3ce2a7accb3acc6ac7ef",
   "arduino_ide": "2.3.11",
   "esp32_core": {
     "package": "esp32:esp32",
-    "version": "3.3.13",
+    "version": "4.0.0",
     "target": "Classic ESP32",
-    "flash_mib": 16
+    "flash_mib": 16,
+    "version_policy": "recommended stable, not enforced by sketch; actual API compatibility required",
+    "previous_baseline": "3.3.13",
+    "compatibility_targets": [
+      "3.3.x",
+      "4.x"
+    ],
+    "compile_verified_versions": []
   },
   "libraries": [
     {
@@ -61,6 +68,7 @@
     "Checksums identify uploaded archives; no independent comparison with upstream binary performed.",
     "Adafruit seesaw Library and SD appear in ST7735/ST7789 library.properties; inspected uses are examples, not the display code used here. No extra version pin added.",
     "Installation on user PC and successful compilation not verified.",
-    "Only dependency metadata is tracked; upstream ZIP binaries are not vendored."
+    "Only dependency metadata is tracked; upstream ZIP binaries are not vendored.",
+    "Core version equality guard removed in 0.4.4. Future/older SDKs can still fail if APIs are absent or changed. Library versions remain recommended; helper warns instead of rejecting solely by version."
   ]
 }
