@@ -1,6 +1,7 @@
 #include "Worker.h"
 #include "AudioCapture.h"
 #include "AudioPlayback.h"
+#include "WaveformMonitor.h"
 #include <atomic>
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
@@ -27,6 +28,7 @@ void run(void*) {
   for(;;) {
     ulTaskNotifyTake(pdTRUE,portMAX_DELAY);
     uint32_t n=0;
+    WaveformMonitor::begin(kind==Kind::Record?WaveformMonitor::Source::Capture:WaveformMonitor::Source::Playback);
     if(kind==Kind::Record) {
       const auto r=AudioCapture::record(slot,seconds,n,&hooks);
       ok=r==AudioCapture::Result::Ok; stopped=r==AudioCapture::Result::Stopped; message=AudioCapture::text(r);

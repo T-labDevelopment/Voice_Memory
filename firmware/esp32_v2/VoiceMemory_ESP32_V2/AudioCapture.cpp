@@ -1,6 +1,7 @@
 #include "Board.h"
 #include "AudioCapture.h"
 #include "Storage.h"
+#include "WaveformMonitor.h"
 #include <esp_adc/adc_continuous.h>
 #include <esp_attr.h>
 #include <esp_heap_caps.h>
@@ -102,6 +103,7 @@ Result record(uint8_t slot,uint32_t seconds,uint32_t& saved,const AudioHooks* ho
       dcQ8+=(sample*256-dcQ8)/4096;
       const int32_t out=128+(sample-(dcQ8/256))/16;
       pcm[used++]=uint8_t(out<0?0:(out>255?255:out)); ++total;
+      if(hooks) WaveformMonitor::push(pcm[used-1]);
       if(streaming && used==Block) {
         if(!VoiceStorage::append(writer,pcm,used)) { result=Result::Storage; break; }
         used=0;

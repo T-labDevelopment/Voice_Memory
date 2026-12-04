@@ -1,6 +1,7 @@
 #include "Board.h"
 #include "AudioPlayback.h"
 #include "Storage.h"
+#include "WaveformMonitor.h"
 #include <driver/dac_continuous.h>
 #include <esp32-hal-periman.h>
 #include <sdkconfig.h>
@@ -50,6 +51,7 @@ Result play(uint8_t slot,uint32_t& queued,const AudioHooks* hooks) {
     size_t n=0;
     if(!VoiceStorage::read(reader,pcm,sizeof(pcm),n)||!n) { result=Result::Storage; break; }
     if(!output(h,pcm,n)) { result=Result::Dac; break; }
+    if(hooks) WaveformMonitor::push(pcm,n); // successfully queued PCM, not analog feedback
     queued+=n; if(hooks) hooks->progress(queued);
   }
   // Finish queued audio with silence; DMA write returns after queuing, not after output.
