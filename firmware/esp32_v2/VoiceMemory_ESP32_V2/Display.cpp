@@ -34,7 +34,7 @@ void draw(const Frame& f){
 void render(void*){
   Frame f{};pinMode(Board::TFT_BL,OUTPUT);digitalWrite(Board::TFT_BL,LOW);
   bus.begin(Board::TFT_SCLK,-1,Board::TFT_MOSI,Board::TFT_CS);
-  tft.init(135,240);tft.setRotation(1);tft.setTextWrap(false);tft.fillScreen(ST77XX_BLACK);
+  tft.init(135,240);tft.setRotation(3);tft.setTextWrap(false);tft.fillScreen(ST77XX_BLACK);
   const int16_t x=(tft.width()-kTfLabLogoWidth)/2;
   const int16_t y=(tft.height()-kTfLabLogoHeight)/2;
   tft.drawRGBBitmap(x,y,kTfLabLogo128x128,kTfLabLogoWidth,kTfLabLogoHeight);

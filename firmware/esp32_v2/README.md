@@ -37,5 +37,8 @@ See [連続録再エンジン検証仕様](V0_3_0_AUDIO_ENGINE_JA.md). v0.2.0 hi
 ## Fixed Arduino library dependencies
 [ライブラリ管理情報・導入手順](LIBRARIES_JA.md) / [依存バージョン・ZIP SHA-256](libraries.lock.json). All three uploaded ZIPs passed archive CRC and library.properties version checks on 2026-12-04. Firmware code unchanged; actual installation and compile remain pending.
 
-## Current: v0.4.4-core-flex-pilot
+## v0.4.4-core-flex-pilot
 Arduino IDE 2.3.11, recommended stable ESP32 Core 4.0.0; version equality guard removed, Classic ESP32 target guard retained. 3.3.x and 4.x are compatibility test targets, not verified builds. See [current environment and change notes](V0_4_4_CORE_FLEX_JA.md). Previous version-specific environment instructions are historical. Library recommendations and recording layout unchanged.
+
+## Current: v0.4.5-display-rotate-pilot
+[初回実機書き込み報告・表示方向修正](V0_4_5_DISPLAY_ROTATION_JA.md). User-reported first successful flash and visible idle UI. TFT rotation 1 -> 3; all other behavior retained. Exact previously flashed source/core and new build/rotation remain unverified. Dependency lock describes the unchanged v0.4.4 baseline.
