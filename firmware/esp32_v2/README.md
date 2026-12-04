@@ -18,3 +18,6 @@ Safety.cpp keeps GPIO26/33 LOW; Inputs.cpp debounces six active-low keys and rea
 - Diagnostics: USB serial and fault records.
 ## Unresolved
 Full prior chat specification could not be recovered; final PCB and Git docs take precedence. Exact UI gestures, sleep timing, loop interval, ADC thresholds, storage partition, mic bias, actual board variant, boot PTT levels and library version for TFT require verification. No radio connection until dummy load / bench testing. No main merge.
+
+## v0.2.0-bench
+See [bench scope and test procedure](V0_2_0_BENCH_JA.md). The v0.1.0 description above is historical. v0.2.0 adds separate storage and audio bench modules, custom partition and explicit serial commands; no PTT/relay exercise. Arduino IDE 2.3.11 fixed.

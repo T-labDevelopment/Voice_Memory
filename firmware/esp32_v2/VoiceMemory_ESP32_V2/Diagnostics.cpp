@@ -11,7 +11,7 @@ void diagnosticsBegin() {
   Serial.printf("FLASH reported=%lu expected=%lu match=%s\n",
     (unsigned long)capacity,(unsigned long)Board::FLASH_EXPECTED,
     capacity==Board::FLASH_EXPECTED ? "YES" : "NO");
-  Serial.println("DIAG ONLY: AUTO_PTT=OFF, RELAY=OFF; no erase, record, playback or sleep");
+  Serial.println("BENCH: AUTO_PTT=OFF, RELAY=OFF; serial commands only; no sleep");
 }
 void diagnosticsUpdate() {
   const InputSnapshot s=inputsSnapshot();
