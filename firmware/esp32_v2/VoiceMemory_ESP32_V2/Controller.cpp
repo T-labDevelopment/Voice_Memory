@@ -84,7 +84,7 @@ bool begin(){
 bool idle(){return state==State::Idle&&!Worker::busy();}
 bool txEnable(bool on){
   if(!on){txAllowed=false;if(playState()||state==State::LoopWait)cancelWork("TX DISABLED");return true;}
-  if(!idle()||digitalRead(Board::MIC_PTT)==HIGH||!storageOk||!workerOk||!displayOk||!monitorOk)return false;
+  if(!Display::ready()||!idle()||digitalRead(Board::MIC_PTT)==HIGH||!storageOk||!workerOk||!displayOk||!monitorOk)return false;
   txAllowed=true;message("TX TEST ENABLED");return true;
 }
 void stop(){if(!idle()&&state!=State::Fault&&state!=State::Saving)cancelWork("STOPPED");}
@@ -95,6 +95,13 @@ void update(){
   PttControl::heartbeat();inputsUpdate();const auto in=inputsSnapshot();const auto now=millis();const bool raw=in.micPtt;
   if(raw!=micRaw){micRaw=raw;micChanged=now;}
   if(micRaw||uint32_t(now-micChanged)>=AppConfig::MicReleaseDebounceMs)micStable=micRaw;
+  // During startup the manual NC path remains available; automatic functions wait
+  // for the first normal display frame and a fresh button press.
+  if(!Display::ready()){
+    PttControl::off();prev=in.buttons;channelKeys.reset(in.buttons>>1);bootKeysReleased=false;
+    if(uint32_t(now-lastFrame)>=200){lastFrame=now;show();}
+    return;
+  }
   // Raw manual PTT always removes auto PTT first, independent of worker progress.
   if(PttControl::takeTrip()&&playState())cancelWork(micRaw?"MIC PRIORITY":"PTT GUARD TRIP");
   if(playState()&&micRaw)cancelWork("MIC PRIORITY");

@@ -6,5 +6,6 @@ struct Frame {
   bool loop,tx,relay,mic,txAllowed,usb,usbKnown;
 };
 bool begin();
+bool ready(); // first normal frame rendered; not physical panel feedback
 void post(const Frame& frame);
 }

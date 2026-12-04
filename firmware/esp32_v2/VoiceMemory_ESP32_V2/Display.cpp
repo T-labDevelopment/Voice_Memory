@@ -1,5 +1,7 @@
 #include "Display.h"
 #include "Board.h"
+#include "TfLabLogo128.h"
+#include <atomic>
 #include <SPI.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_ST7789.h>
@@ -12,6 +14,8 @@ namespace {
 SPIClass bus(VSPI);
 Adafruit_ST7789 tft(&bus,Board::TFT_CS,Board::TFT_DC,Board::TFT_RST);
 QueueHandle_t frames=nullptr;TaskHandle_t task=nullptr;
+std::atomic<bool> startupReady{false};
+constexpr uint32_t SplashMs=1500;
 void draw(const Frame& f){
   tft.fillRect(0,0,240,26,ST77XX_BLUE);tft.setTextColor(ST77XX_WHITE);tft.setTextSize(2);
   tft.setCursor(5,5);tft.printf("M%u  %s",unsigned(f.slot+1),f.state);
@@ -31,10 +35,21 @@ void render(void*){
   Frame f{};pinMode(Board::TFT_BL,OUTPUT);digitalWrite(Board::TFT_BL,LOW);
   bus.begin(Board::TFT_SCLK,-1,Board::TFT_MOSI,Board::TFT_CS);
   tft.init(135,240);tft.setRotation(1);tft.setTextWrap(false);tft.fillScreen(ST77XX_BLACK);
+  const int16_t x=(tft.width()-kTfLabLogoWidth)/2;
+  const int16_t y=(tft.height()-kTfLabLogoHeight)/2;
+  tft.drawRGBBitmap(x,y,kTfLabLogo128x128,kTfLabLogoWidth,kTfLabLogoHeight);
   digitalWrite(Board::TFT_BL,HIGH);
+  vTaskDelay(pdMS_TO_TICKS(SplashMs));
+  // Keep the logo until the first real state frame is available.
+  if(xQueueReceive(frames,&f,portMAX_DELAY)==pdTRUE){
+    tft.fillScreen(ST77XX_BLACK);
+    draw(f);
+    startupReady.store(true);
+  }
   for(;;)if(xQueueReceive(frames,&f,portMAX_DELAY)==pdTRUE)draw(f);
 }
 }
 bool begin(){frames=xQueueCreate(1,sizeof(Frame));return frames&&xTaskCreatePinnedToCore(render,"voice_tft",6144,nullptr,1,&task,0)==pdPASS;}
+bool ready(){return startupReady.load();}
 void post(const Frame& f){if(frames)xQueueOverwrite(frames,&f);}
 }

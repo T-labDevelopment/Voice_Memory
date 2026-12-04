@@ -30,3 +30,6 @@ See [連続録再エンジン検証仕様](V0_3_0_AUDIO_ENGINE_JA.md). v0.2.0 hi
 
 ## Current: v0.4.2 integrated pilot
 [Verification status and remaining gates](V0_4_2_VERIFICATION_JA.md), [operating and bench instructions](V0_4_0_INTEGRATED_PILOT_JA.md), [compile-only helper](Build-Verify.ps1). All requested functional areas have pilot code, not a verified production release. Host policy tests PASS; Arduino compile and hardware tests pending. Arduino IDE 2.3.11 / core 3.3.13 unchanged. The corrected partitions.csv reserves boot_app0 space; recording bank addresses unchanged.
+
+## Current: v0.4.3-splash-pilot
+[Startup logo and bench test notes](V0_4_3_SPLASH_JA.md). Compile / physical validation pending. Earlier version descriptions are historical.
