@@ -33,3 +33,6 @@ See [連続録再エンジン検証仕様](V0_3_0_AUDIO_ENGINE_JA.md). v0.2.0 hi
 
 ## Current: v0.4.3-splash-pilot
 [Startup logo and bench test notes](V0_4_3_SPLASH_JA.md). Compile / physical validation pending. Earlier version descriptions are historical.
+
+## Fixed Arduino library dependencies
+[ライブラリ管理情報・導入手順](LIBRARIES_JA.md) / [依存バージョン・ZIP SHA-256](libraries.lock.json). All three uploaded ZIPs passed archive CRC and library.properties version checks on 2026-12-04. Firmware code unchanged; actual installation and compile remain pending.

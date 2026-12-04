@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "firmware": "0.4.3-splash-pilot",
+  "firmware_baseline": "979a89d4e4fea117fb4da88e0a704e65ef5ea883",
+  "arduino_ide": "2.3.11",
+  "esp32_core": {
+    "package": "esp32:esp32",
+    "version": "3.3.13",
+    "target": "Classic ESP32",
+    "flash_mib": 16
+  },
+  "libraries": [
+    {
+      "name": "Adafruit BusIO",
+      "version": "1.17.4",
+      "archive": "Adafruit_BusIO-1.17.4.zip",
+      "bytes": 31084,
+      "sha256": "c7bab1b6c6eee64b50964c8e149b795719a01f1d9dfcdcef170b35daa696349b",
+      "upstream": "https://github.com/adafruit/Adafruit_BusIO",
+      "depends": [],
+      "download_url": "https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_BusIO-1.17.4.zip",
+      "archive_crc_check": "PASS",
+      "library_properties_version_check": "PASS",
+      "source": "user_uploaded_archive"
+    },
+    {
+      "name": "Adafruit GFX Library",
+      "version": "1.12.4",
+      "archive": "Adafruit_GFX_Library-1.12.4.zip",
+      "bytes": 356675,
+      "sha256": "4709ba79b911013829a321c583a441cbc6cc06c0aac549df5679fb27e8913a41",
+      "upstream": "https://github.com/adafruit/Adafruit-GFX-Library",
+      "depends": [
+        "Adafruit BusIO"
+      ],
+      "download_url": "https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_GFX_Library-1.12.4.zip",
+      "archive_crc_check": "PASS",
+      "library_properties_version_check": "PASS",
+      "source": "user_uploaded_archive"
+    },
+    {
+      "name": "Adafruit ST7735 and ST7789 Library",
+      "version": "1.11.0",
+      "archive": "Adafruit_ST7735_and_ST7789_Library-1.11.0.zip",
+      "bytes": 70001,
+      "sha256": "caaccddae871e6a46d8a711b63ad07ffc80344bfcbd3218a24c061e5e0e869ad",
+      "upstream": "https://github.com/adafruit/Adafruit-ST7735-Library",
+      "depends": [
+        "Adafruit GFX Library",
+        "Adafruit seesaw Library",
+        "SD"
+      ],
+      "download_url": "https://downloads.arduino.cc/libraries/github.com/adafruit/Adafruit_ST7735_and_ST7789_Library-1.11.0.zip",
+      "archive_crc_check": "PASS",
+      "library_properties_version_check": "PASS",
+      "source": "user_uploaded_archive"
+    }
+  ],
+  "notes": [
+    "Checksums identify uploaded archives; no independent comparison with upstream binary performed.",
+    "Adafruit seesaw Library and SD appear in ST7735/ST7789 library.properties; inspected uses are examples, not the display code used here. No extra version pin added.",
+    "Installation on user PC and successful compilation not verified.",
+    "Only dependency metadata is tracked; upstream ZIP binaries are not vendored."
+  ]
+}
