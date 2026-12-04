@@ -21,3 +21,6 @@ Full prior chat specification could not be recovered; final PCB and Git docs tak
 
 ## v0.2.0-bench
 See [bench scope and test procedure](V0_2_0_BENCH_JA.md). The v0.1.0 description above is historical. v0.2.0 adds separate storage and audio bench modules, custom partition and explicit serial commands; no PTT/relay exercise. Arduino IDE 2.3.11 fixed.
+
+## v0.3.0-audio-engine
+See [連続録再エンジン検証仕様](V0_3_0_AUDIO_ENGINE_JA.md). v0.2.0 historical; PTT and relay still disabled. Streaming 120s is gated by SDK IRAM support; RAM fallback max 8s. Build and bench verification pending.

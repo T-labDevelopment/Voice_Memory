@@ -2,6 +2,9 @@
 #include "BenchConsole.h"
 #include "AudioBench.h"
 #include "Storage.h"
+#include "AudioCapture.h"
+#include "AudioPlayback.h"
+#include <stdlib.h>
 #include <string.h>
 namespace {
 uint8_t pcm[AudioBench::Samples];
@@ -9,7 +12,17 @@ uint32_t samples=0;
 char line[32]; size_t used=0; bool overflow=false;
 void command(const char* cmd) {
   safetyHoldOff();
-  if(!strcmp(cmd,"help")) Serial.println("help | capture | play | info | save1..save4 | load1..load4");
+  if(!strcmp(cmd,"help")) Serial.println("help | capture | play | info | save1..save4 | load1..load4 | rec1 8..rec4 120 | play1..play4");
+  else if(!strncmp(cmd,"rec",3) && strlen(cmd)>=6 && cmd[3]>='1' && cmd[3]<='4' && cmd[4]==' ') {
+    char* end=nullptr; const unsigned long sec=strtoul(cmd+5,&end,10);
+    if(end==cmd+5 || *end || sec==0 || sec>Board::RECORD_LIMIT_S) { Serial.println("INVALID SECONDS 1..120"); return; }
+    Serial.println("RECORD BENCH: erasing inactive bank; then capture; WAKE aborts during capture");
+    uint32_t n=0; const auto r=AudioCapture::record(cmd[3]-'1',sec,n);
+    Serial.printf("REC %s saved=%lu\n",AudioCapture::text(r),(unsigned long)n);
+  } else if(!strncmp(cmd,"play",4) && strlen(cmd)==5 && cmd[4]>='1' && cmd[4]<='4') {
+    uint32_t n=0; const auto r=AudioPlayback::play(cmd[4]-'1',n);
+    Serial.printf("PLAY %s queued=%lu\n",AudioPlayback::text(r),(unsigned long)n);
+  }
   else if(!strcmp(cmd,"capture")) {
     Serial.println("CAPTURE 1s RAM only");
     Serial.println(AudioBench::capture(pcm,samples)?"CAPTURE OK":"CAPTURE TIMING/ADC ERROR");
@@ -33,6 +46,7 @@ void command(const char* cmd) {
 }
 void benchBegin() {
   Serial.println(VoiceStorage::begin()?"VOICE PARTITION OK":"VOICE PARTITION INVALID: WRITES BLOCKED");
+  Serial.printf("ADC ISR IRAM SAFE=%s\n",AudioCapture::flashSafe()?"YES: STREAM CANDIDATE":"NO: RAM MAX 8s");
   Serial.println("BENCH ONLY: disconnect radio; K1 and AUTO PTT remain OFF. Type help.");
 }
 void benchUpdate() {

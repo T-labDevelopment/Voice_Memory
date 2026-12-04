@@ -12,4 +12,14 @@ bool ready();
 bool info(uint8_t slot,Info& out);
 bool load(uint8_t slot,uint8_t* dst,size_t capacity,uint32_t& count);
 bool save(uint8_t slot,const uint8_t* src,uint32_t count);
+// Serialized stream API. Caller must not invoke other storage operations concurrently.
+struct Writer { uint32_t position=0,limit=0,count=0,crcState=0xffffffffUL,generation=0; uint8_t slot=0; bool open=false; };
+struct Reader { uint32_t position=0,count=0,cursor=0; bool open=false; };
+bool prepare(Writer& w,uint8_t slot,uint32_t maxSamples);
+bool append(Writer& w,const uint8_t* src,size_t count);
+bool finish(Writer& w);
+void abort(Writer& w);
+bool openRead(Reader& r,uint8_t slot);
+bool read(Reader& r,uint8_t* dst,size_t capacity,size_t& count);
+void closeRead(Reader& r);
 }
