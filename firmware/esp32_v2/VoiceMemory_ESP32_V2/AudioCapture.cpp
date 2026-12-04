@@ -45,8 +45,9 @@ const char* text(Result r) {
     case Result::Stopped:return "STOPPED: NOT SAVED";case Result::Timing:return "ADC TIMING ERROR";
   } return "UNKNOWN";
 }
-Result record(uint8_t slot,uint32_t seconds,uint32_t& saved) {
-  saved=0; safetyHoldOff();
+Result record(uint8_t slot,uint32_t seconds,uint32_t& saved,const AudioHooks* hooks) {
+  saved=0; if(!hooks) safetyHoldOff();
+  const auto cancelled=[&](){return hooks ? hooks->cancelled() : stopRequested();};
   if(slot>=VoiceStorage::Slots || !seconds || seconds>Board::RECORD_LIMIT_S) return Result::Invalid;
   const uint32_t target=seconds*Board::SAMPLE_RATE;
   const bool streaming=flashSafe();
@@ -73,17 +74,18 @@ Result record(uint8_t slot,uint32_t seconds,uint32_t& saved) {
     if(adc_continuous_config(d.h,&cfg)!=ESP_OK || adc_continuous_register_event_callbacks(d.h,&cb,nullptr)!=ESP_OK) result=Result::Adc;
   }
   if(result==Result::Ok) {
-    if(stopRequested()) result=Result::Stopped;
+    if(cancelled() || (hooks && !hooks->awaitStart()) || cancelled()) result=Result::Stopped;
     else if(adc_continuous_start(d.h)!=ESP_OK) result=Result::Adc;
     else d.running=true;
   }
   const int64_t start=esp_timer_get_time();
-  uint32_t total=0, sum=0, sub=0, used=0;
+  uint32_t total=0, sum=0, sub=0, used=0; bool ended=false;
   // Slow DC tracking (roughly 0.5s) in 12-bit fixed-point. Bench calibration still required.
   int32_t dcQ8=2048L*256; bool first=true;
   alignas(4) uint8_t raw[Frame];
   while(result==Result::Ok && total<target) {
-    if(stopRequested()) { result=Result::Stopped; break; }
+    if(cancelled()) { result=Result::Stopped; break; }
+    if(hooks && hooks->recordEnd()) { ended=true; break; }
     if(overflow) { result=Result::Overflow; break; }
     uint32_t n=0;
     const esp_err_t e=adc_continuous_read(d.h,raw,sizeof(raw),&n,100);
@@ -105,6 +107,7 @@ Result record(uint8_t slot,uint32_t seconds,uint32_t& saved) {
         used=0;
       }
     }
+    if(hooks) hooks->progress(total);
     // Overall cadence guard catches substantial loss even if the ISR cannot report it.
     const int64_t expected=int64_t(total)*125;
     const int64_t elapsed=esp_timer_get_time()-start;
@@ -114,12 +117,14 @@ Result record(uint8_t slot,uint32_t seconds,uint32_t& saved) {
   const bool stoppedCleanly=d.close();
   if(result==Result::Ok && !stoppedCleanly) result=Result::Adc;
   if(result==Result::Ok && overflow) result=Result::Overflow;
-  const int64_t nominal=int64_t(target)*125;
-  if(result==Result::Ok && (total!=target || elapsed<nominal-nominal/50-100000)) result=Result::Timing;
+  const int64_t nominal=int64_t(total)*125;
+  if(result==Result::Ok && ((!ended && total!=target) || total==0 || elapsed<nominal-nominal/50-100000)) result=Result::Timing;
+  if(result==Result::Ok && cancelled()) result=Result::Stopped;
+  if(result==Result::Ok && hooks) hooks->saving();
   if(result==Result::Ok && used && !VoiceStorage::append(writer,pcm,used)) result=Result::Storage;
   if(result==Result::Ok) {
     if(VoiceStorage::finish(writer)) saved=total; else result=Result::Storage;
   }
-  VoiceStorage::abort(writer); heap_caps_free(pcm); safetyHoldOff(); return result;
+  VoiceStorage::abort(writer); heap_caps_free(pcm); if(!hooks) safetyHoldOff(); return result;
 }
 }

@@ -1,0 +1,10 @@
+#pragma once
+#include <Arduino.h>
+namespace Power {
+enum class Usb : uint8_t { Unknown, Absent, Present };
+void begin();
+void update(); // idle only, never while ADC DMA is owned by Worker
+Usb usb();
+uint32_t millivolts();
+bool sleep();
+}

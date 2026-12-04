@@ -24,3 +24,6 @@ See [bench scope and test procedure](V0_2_0_BENCH_JA.md). The v0.1.0 description
 
 ## v0.3.0-audio-engine
 See [連続録再エンジン検証仕様](V0_3_0_AUDIO_ENGINE_JA.md). v0.2.0 historical; PTT and relay still disabled. Streaming 120s is gated by SDK IRAM support; RAM fallback max 8s. Build and bench verification pending.
+
+## v0.4.0-integrated-pilot
+[Integrated pilot operating instructions and verification](V0_4_0_INTEGRATED_PILOT_JA.md). All feature modules have an initial implementation; TX inhibit at boot, exact build and hardware tests pending. Standard SDK may limit recording to 8 seconds. Earlier descriptions are historical.

@@ -26,9 +26,10 @@ const char* text(Result r) {
     case Result::Dac:return "DAC ERROR";case Result::Stopped:return "STOPPED";}
   return "UNKNOWN";
 }
-Result play(uint8_t slot,uint32_t& queued) {
-  queued=0; safetyHoldOff();
-  if(stopRequested()) return Result::Stopped;
+Result play(uint8_t slot,uint32_t& queued,const AudioHooks* hooks) {
+  queued=0; if(!hooks) safetyHoldOff();
+  const auto cancelled=[&](){return hooks ? hooks->cancelled() || stopRequested() : stopRequested();};
+  if(cancelled()) return Result::Stopped;
   VoiceStorage::Reader reader{};
   if(!VoiceStorage::openRead(reader,slot)) return Result::Storage;
   dac_continuous_handle_t h=nullptr;
@@ -42,28 +43,29 @@ Result play(uint8_t slot,uint32_t& queued) {
   if(result==Result::Ok) {
     if(dac_continuous_enable(h)!=ESP_OK) result=Result::Dac; else enabled=true;
   }
+  if(result==Result::Ok && hooks && (!hooks->awaitStart() || cancelled())) result=Result::Stopped;
   uint8_t pcm[Chunk];
   while(result==Result::Ok && reader.cursor<reader.count) {
-    if(stopRequested()) { result=Result::Stopped; break; }
+    if(cancelled()) { result=Result::Stopped; break; }
     size_t n=0;
     if(!VoiceStorage::read(reader,pcm,sizeof(pcm),n)||!n) { result=Result::Storage; break; }
     if(!output(h,pcm,n)) { result=Result::Dac; break; }
-    queued+=n;
+    queued+=n; if(hooks) hooks->progress(queued);
   }
   // Finish queued audio with silence; DMA write returns after queuing, not after output.
   if(result==Result::Ok) {
     memset(pcm,128,sizeof(pcm));
     for(size_t i=0;i<Descriptors && result==Result::Ok;i++) {
-      if(stopRequested()) result=Result::Stopped;
+      if(cancelled()) result=Result::Stopped;
       else if(!output(h,pcm,sizeof(pcm))) result=Result::Dac;
     }
     const uint32_t start=millis();
     while(result==Result::Ok && uint32_t(millis()-start)<110) {
-      if(stopRequested()) result=Result::Stopped; else delay(1);
+      if(cancelled()) result=Result::Stopped; else delay(1);
     }
   }
   if(enabled && dac_continuous_disable(h)!=ESP_OK && result==Result::Ok) result=Result::Dac;
   if(h && dac_continuous_del_channels(h)!=ESP_OK && result==Result::Ok) result=Result::Dac;
-  VoiceStorage::closeRead(reader); safetyHoldOff(); return result;
+  VoiceStorage::closeRead(reader); if(!hooks) safetyHoldOff(); return result;
 }
 }

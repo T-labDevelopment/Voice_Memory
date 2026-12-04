@@ -14,7 +14,7 @@ constexpr uint8_t RELAY=33, AUTO_PTT=26;
 constexpr uint8_t TFT_BL=4, TFT_CS=5, TFT_DC=16, TFT_SCLK=18, TFT_MOSI=19, TFT_RST=23;
 constexpr uint32_t FLASH_EXPECTED=16UL*1024*1024;
 constexpr uint32_t SAMPLE_RATE=8000, RECORD_LIMIT_S=120;
-constexpr char VERSION[]="0.3.0-audio-engine";
+constexpr char VERSION[]="0.4.0-integrated-pilot";
 }
 struct InputSnapshot { uint8_t buttons; bool micPtt; };
 void safetyBegin();
