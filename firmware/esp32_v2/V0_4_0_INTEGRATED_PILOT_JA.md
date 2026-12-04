@@ -31,3 +31,6 @@ https://github.com/adafruit/Adafruit_BusIO/releases/tag/1.17.4
 - Serial status only while idle; replies sent only if serial buffer has space. Inactive-bank erase cancellable between sectors.
 - Tests: tests/policy_test.cpp, standard C++ host unit tests for gesture and guard decisions. Hardware integration not covered.
 - No new hardware/partition changes. Build versions unchanged.
+
+## v0.4.2
+[検証結果・パーティション訂正](V0_4_2_VERIFICATION_JA.md) が現行。旧版のNVS/PHY配置は使用しない。録音領域は不変。ホスト方針単体テストPASS、Arduinoコンパイル・実機未実施。

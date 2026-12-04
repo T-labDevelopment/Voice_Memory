@@ -27,3 +27,6 @@ See [連続録再エンジン検証仕様](V0_3_0_AUDIO_ENGINE_JA.md). v0.2.0 hi
 
 ## v0.4.0-integrated-pilot
 [Integrated pilot operating instructions and verification](V0_4_0_INTEGRATED_PILOT_JA.md). All feature modules have an initial implementation; TX inhibit at boot, exact build and hardware tests pending. Standard SDK may limit recording to 8 seconds. Earlier descriptions are historical.
+
+## Current: v0.4.2 integrated pilot
+[Verification status and remaining gates](V0_4_2_VERIFICATION_JA.md), [operating and bench instructions](V0_4_0_INTEGRATED_PILOT_JA.md), [compile-only helper](Build-Verify.ps1). All requested functional areas have pilot code, not a verified production release. Host policy tests PASS; Arduino compile and hardware tests pending. Arduino IDE 2.3.11 / core 3.3.13 unchanged. The corrected partitions.csv reserves boot_app0 space; recording bank addresses unchanged.
