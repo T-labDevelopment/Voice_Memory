@@ -43,5 +43,8 @@ Arduino IDE 2.3.11, recommended stable ESP32 Core 4.0.0; version equality guard 
 ## v0.4.5-display-rotate-pilot
 [初回実機書き込み報告・表示方向修正](V0_4_5_DISPLAY_ROTATION_JA.md). User-reported first successful flash and visible idle UI. TFT rotation 1 -> 3; all other behavior retained. Exact previously flashed source/core and new build/rotation remain unverified. Dependency lock describes the unchanged v0.4.4 baseline.
 
-## Current: v0.4.6-waveform-pilot
+## v0.4.6-waveform-pilot
 [波形モニタ仕様](V0_4_6_WAVEFORM_JA.md). Real PCM envelope during REC/PLAY, no analog feedback. Build/bench pending. All prior GPIO, recording format and dependency recommendations remain.
+
+## Current: v0.4.7-web-audio-test
+[一時的なWeb音声試聴モード](V0_4_7_WEB_AUDIO_TEST_JA.md). REC+M4 at boot, read-only saved WAV, normal mode Wi-Fi off. Remove after bench verification. Build and device tests pending.
