@@ -8,15 +8,16 @@
 #include "Display.h"
 #include "Settings.h"
 #include "Power.h"
+#include "KeyGestures.h"
 #include <string.h>
 namespace Controller {
 namespace {
 enum class State { Idle,Select,RecPrep,RecSettle,RecReady,Recording,Saving,PlayPrep,PlaySettle,TxLead,Playing,Release,LoopWait,HoldMic,Fault,SleepWait };
 State state=State::Idle;
-uint32_t entered=0,txStarted=0,pressedAt[4]{},lastFrame=0,lastStore=0,micChanged=0;
-uint8_t prev=0,slot=0;
+uint32_t entered=0,txStarted=0,lastFrame=0,lastStore=0,micChanged=0;
+uint8_t prev=0,slot=0;KeyGestures::Channels channelKeys;
 bool loopMode=false,txAllowed=AppConfig::TxEnabledAtBoot,recJob=false,stopJob=false,afterLoop=false,failed=false;
-bool micRaw=false,micStable=false,bootKeysReleased=false,displayOk=false,storageOk=false,workerOk=false;
+bool micRaw=false,micStable=false,bootKeysReleased=false,displayOk=false,storageOk=false,workerOk=false,monitorOk=false;
 uint32_t samples=0,limit=0,stored[4]{};
 bool valid[4]{};
 char note[32]="READY";
@@ -42,14 +43,14 @@ void cancelWork(const char* why){
 }
 void startPlay(uint8_t s,bool repeat){
   if(!storageOk||!workerOk||!displayOk||micRaw||Worker::busy()){message("NOT READY");return;}
-  slot=s;Settings::setSlot(s);samples=0;limit=stored[s];loopMode=repeat;recJob=false;stopJob=false;
+  slot=s;Settings::setSlot(s);samples=0;limit=stored[s];loopMode=repeat;recJob=false;stopJob=false;failed=false;afterLoop=false;
   if(!valid[s]){message("EMPTY");loopMode=false;return;}
   if(!Worker::launch(Worker::Kind::Play,s,0)){message("WORKER ERROR");enter(State::Fault);return;}
   message("CHECK CRC");enter(State::PlayPrep);
 }
 void startRec(uint8_t s){
   if(!storageOk||!workerOk||!displayOk||micRaw||Worker::busy()){message("RELEASE MIC / WAIT");return;}
-  slot=s;Settings::setSlot(s);samples=0;loopMode=false;recJob=true;stopJob=false;
+  slot=s;Settings::setSlot(s);samples=0;loopMode=false;recJob=true;stopJob=false;failed=false;afterLoop=false;
   uint32_t sec=AudioCapture::flashSafe()?Board::RECORD_LIMIT_S:8;
   limit=sec*Board::SAMPLE_RATE;
   if(!Worker::launch(Worker::Kind::Record,s,sec)){message("WORKER ERROR");enter(State::Fault);return;}
@@ -74,16 +75,16 @@ void done(const Worker::Status& w){
 }
 }
 bool begin(){
-  PttControl::begin();inputsBegin();Settings::begin();Power::begin();slot=Settings::slot();
+  monitorOk=PttControl::begin();inputsBegin();Settings::begin();Power::begin();slot=Settings::slot();
   storageOk=VoiceStorage::begin();workerOk=Worker::begin();displayOk=Display::begin();
   if(storageOk)for(uint8_t i=0;i<4;i++){VoiceStorage::Info v{};if(!VoiceStorage::info(i,v)){storageOk=false;break;}valid[i]=v.valid;stored[i]=v.samples;}
-  if(!storageOk||!workerOk||!displayOk){message("INIT ERROR");enter(State::Fault);}else message("READY - TX INHIBIT");
-  show();return storageOk&&workerOk&&displayOk;
+  if(!storageOk||!workerOk||!displayOk||!monitorOk){message("INIT ERROR");enter(State::Fault);}else message("READY - TX INHIBIT");
+  show();return storageOk&&workerOk&&displayOk&&monitorOk;
 }
 bool idle(){return state==State::Idle&&!Worker::busy();}
 bool txEnable(bool on){
   if(!on){txAllowed=false;if(playState()||state==State::LoopWait)cancelWork("TX DISABLED");return true;}
-  if(!idle()||digitalRead(Board::MIC_PTT)==HIGH||!storageOk||!workerOk||!displayOk)return false;
+  if(!idle()||digitalRead(Board::MIC_PTT)==HIGH||!storageOk||!workerOk||!displayOk||!monitorOk)return false;
   txAllowed=true;message("TX TEST ENABLED");return true;
 }
 void stop(){if(!idle()&&state!=State::Fault&&state!=State::Saving)cancelWork("STOPPED");}
@@ -91,29 +92,32 @@ void status(){
   Serial.printf("%s M%u samples=%lu gap=%lu TX=%u RELAY=%u MIC=%u USBmv=%lu IRAM=%u note=%s\n",name(state),unsigned(slot+1),(unsigned long)samples,(unsigned long)Settings::gap(),unsigned(PttControl::txOn()),unsigned(PttControl::relayOn()),unsigned(micRaw),(unsigned long)Power::millivolts(),unsigned(AudioCapture::flashSafe()),note);
 }
 void update(){
-  inputsUpdate();const auto in=inputsSnapshot();const auto now=millis();const bool raw=in.micPtt;
+  PttControl::heartbeat();inputsUpdate();const auto in=inputsSnapshot();const auto now=millis();const bool raw=in.micPtt;
   if(raw!=micRaw){micRaw=raw;micChanged=now;}
   if(micRaw||uint32_t(now-micChanged)>=AppConfig::MicReleaseDebounceMs)micStable=micRaw;
   // Raw manual PTT always removes auto PTT first, independent of worker progress.
+  if(PttControl::takeTrip()&&playState())cancelWork(micRaw?"MIC PRIORITY":"PTT GUARD TRIP");
   if(playState()&&micRaw)cancelWork("MIC PRIORITY");
   if(PttControl::txOn()&&uint32_t(now-txStarted)>=AppConfig::TxMaxMs)cancelWork("TX TIMEOUT");
-  uint8_t rise=in.buttons&~prev,fall=prev&~in.buttons;prev=in.buttons;
-  if(!bootKeysReleased){if(!in.buttons)bootKeysReleased=true;rise=fall=0;}
-  for(uint8_t i=0;i<4;i++)if(rise&(2U<<i))pressedAt[i]=now;
+  uint8_t rise=in.buttons&~prev;prev=in.buttons;
+  if(!bootKeysReleased){channelKeys.reset(in.buttons>>1);if(!in.buttons)bootKeysReleased=true;rise=0;}
   if(rise&32U){
     if(idle()){if(Power::usb()==Power::Usb::Absent&&!micRaw){message("RELEASE SLEEP KEY");enter(State::SleepWait);}else message("SLEEP BLOCKED");}
     else if(state!=State::Saving&&state!=State::Fault)cancelWork("STOPPED");
   }
   if(rise&1U){
     if(idle()){message("SELECT M1-M4");enter(State::Select);}
-    else if(state==State::Fault&&!Worker::busy()&&!micRaw&&storageOk&&workerOk&&displayOk){message("READY");enter(State::Idle);}
+    else if(state==State::Fault&&!Worker::busy()&&!micRaw&&storageOk&&workerOk&&displayOk&&monitorOk){message("READY");enter(State::Idle);}
     else if(state!=State::Saving&&state!=State::SleepWait)cancelWork("CANCELLED");
   }
-  for(uint8_t i=0;i<4;i++)if(fall&(2U<<i)){
-    if(state==State::Select)startRec(i);
-    else if(idle())startPlay(i,uint32_t(now-pressedAt[i])>=AppConfig::LongPressMs);
+  const auto mode=idle()?KeyGestures::Mode::Idle:state==State::Select?KeyGestures::Mode::Select:
+    (state==State::Fault||state==State::SleepWait||state==State::Saving)?KeyGestures::Mode::Ignore:KeyGestures::Mode::Active;
+  if(bootKeysReleased){
+    const auto ev=channelKeys.update(in.buttons>>1,mode,now,AppConfig::LongPressMs);
+    if(ev.action==KeyGestures::Action::Record)startRec(ev.slot);
+    else if(ev.action==KeyGestures::Action::Play)startPlay(ev.slot,ev.loop);
+    else if(ev.action==KeyGestures::Action::Stop)cancelWork("STOPPED");
   }
-  if((rise&30U)&&!idle()&&state!=State::Select&&state!=State::Fault&&state!=State::SleepWait&&state!=State::Saving)cancelWork("STOPPED");
   const auto w=Worker::status();
   if(w.stage==Worker::Stage::Done)done(w);else if(Worker::busy())samples=w.samples;
   switch(state){

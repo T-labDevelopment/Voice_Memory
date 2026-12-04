@@ -3,6 +3,7 @@
 #include "AppConfig.h"
 #include "PttControl.h"
 #include <esp_sleep.h>
+#include <driver/gpio.h>
 namespace Power {
 namespace {Usb state=Usb::Unknown,candidate=Usb::Unknown;uint8_t stable=0;uint32_t last=0,mv=0;}
 void begin(){state=Usb::Unknown;candidate=Usb::Unknown;stable=0;last=millis()-250;}

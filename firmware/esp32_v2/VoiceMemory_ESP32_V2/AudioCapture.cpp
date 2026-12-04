@@ -58,7 +58,7 @@ Result record(uint8_t slot,uint32_t seconds,uint32_t& saved,const AudioHooks* ho
   VoiceStorage::Writer writer{};
   Result result=Result::Ok;
   // No erase or CRC scan while ADC running. In fallback no writes until ADC stops.
-  if(!VoiceStorage::prepare(writer,slot,target)) result=Result::Storage;
+  if(!VoiceStorage::prepare(writer,slot,target,hooks?hooks->cancelled:nullptr)) result=cancelled()?Result::Stopped:Result::Storage;
   Driver d;
   if(result==Result::Ok && (!perimanClearPinBus(Board::AUDIO_ADC)||!perimanClearPinBus(Board::USB_ADC))) result=Result::Adc;
   if(result==Result::Ok) {

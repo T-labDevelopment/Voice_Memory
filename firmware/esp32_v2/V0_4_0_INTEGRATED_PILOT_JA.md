@@ -24,3 +24,10 @@ References: https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-refe
 https://github.com/adafruit/Adafruit-ST7735-Library/releases/tag/1.11.0
 https://github.com/adafruit/Adafruit-GFX-Library/releases/tag/1.12.4
 https://github.com/adafruit/Adafruit_BusIO/releases/tag/1.17.4
+
+## v0.4.1 review corrections
+- KeyGestures.h: press/release origin tracking; button used to stop playback cannot start another playback upon release. Reject multi-key gesture. Boot held keys ignored.
+- PttControl: periodic esp_timer task checks raw MIC input, 100ms controller heartbeat and maximum TX interval; GPIO26 LOW if tripped. If monitor startup fails, auto PTT unavailable and controller faults. This software timer is not independent hardware protection; cannot guarantee operation during cache/CPU failure. GPIO33 restored by normal controller.
+- Serial status only while idle; replies sent only if serial buffer has space. Inactive-bank erase cancellable between sectors.
+- Tests: tests/policy_test.cpp, standard C++ host unit tests for gesture and guard decisions. Hardware integration not covered.
+- No new hardware/partition changes. Build versions unchanged.

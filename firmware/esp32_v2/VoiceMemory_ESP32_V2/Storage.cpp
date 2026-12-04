@@ -87,7 +87,7 @@ bool save(uint8_t slot,const uint8_t* src,uint32_t count) {
   Header check{};
   return probe(slot,bank,check)==Probe::Valid && check.generation==h.generation;
 }
-bool prepare(Writer& w,uint8_t slot,uint32_t maxSamples) {
+bool prepare(Writer& w,uint8_t slot,uint32_t maxSamples,bool (*cancelled)()) {
   if(w.open || !maxSamples || maxSamples>MaxSamples) return false;
   Header old{}; int active;
   if(!select(slot,old,active)) return false;
@@ -96,6 +96,7 @@ bool prepare(Writer& w,uint8_t slot,uint32_t maxSamples) {
   const uint32_t eraseLen=HeaderBytes+((maxSamples+0xfff)&~0xfffUL);
   if(eraseLen>BankBytes) return false;
   for(uint32_t i=0;i<eraseLen;i+=0x1000) {
+    if(cancelled&&cancelled())return false;
     if(esp_partition_erase_range(part,pos+i,0x1000)!=ESP_OK) return false;
     delay(1);
   }
