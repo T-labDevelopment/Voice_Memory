@@ -1,0 +1,20 @@
+# VoiceMemory ESP32 V2 — Arduino firmware
+2026-12-04 / v0.1.0-diagnostic
+## Development environment
+Arduino IDE **2.3.11** (user-fixed), Espressif Arduino core **3.3.13** (initial selection), Classic ESP32 T-Display, 16MB Flash, serial 115200. No additional libraries in diagnostic stage. Do not use S3. Open VoiceMemory_ESP32_V2/VoiceMemory_ESP32_V2.ino. Compile and confirm board and Flash settings before uploading. No custom partition yet. Actual compile/upload unverified.
+Official releases: https://github.com/arduino/arduino-ide/releases/tag/2.3.11 and https://github.com/espressif/arduino-esp32/releases/tag/3.3.13
+## Hardware baseline
+c38ac5d808fb84ec0fbdc667f2e42a59ea5824c3; hardware/kicad/voicememory_tdisplay/order_candidate_2026-11-25/VoiceMemory_TDisplay.kicad_pcb (blob 3e891bb5bf7efb5a8f9664a1bf6ef3317fd75901). Final PCB pad nets compared with preorder_pin_verified_2026-11-24/MODULE_PINMAP_AUDIT_2026-11-24.csv. Earlier draft pinmap is obsolete: external SPI pins became M1–M4 inputs. Use internal flash. No hardware or legacy CH32 changes.
+## Diagnostic stage
+Safety.cpp keeps GPIO26/33 LOW; Inputs.cpp debounces six active-low keys and reads GPIO39 active-high PTT; Diagnostics.cpp prints raw ADC32/38 and reported flash capacity. Board.h holds pin constants. No relay exercise, DAC output, screen, flash writes or sleep. Do not attach a radio for initial testing; NC relay still passes manual PTT through. Verify GPIO levels during boot with instruments. Reported flash size is not a full capacity test. Boot/reset electrical safety is not guaranteed by software alone.
+## Planned modules (not implemented)
+- Display: onboard ST7789, independently updated UI; all status indicators on TFT.
+- Storage: dedicated internal flash data partition, no overlap with app/NVS; verify actual size and partition map before write. Four slots; 8 kHz / 8 bit mono, max 120 s per slot per earlier functional spec; 3,840,000 bytes payload total. Atomic metadata and interrupted recording handling.
+- AudioCapture / AudioPlayback: ADC1 GPIO32, DAC1 GPIO25, timed sampling and buffered audio.
+- PttControl: relay GPIO33, auto PTT GPIO26, manual priority GPIO39, release before relay restoration; no transmit before safe state.
+- Controller: idle, record-arm, recording, save, playback, loop wait, fault; record only during mic PTT; loop gaps with auto PTT off. Exact button gestures and gap duration pending confirmation from earlier specification.
+- Power: USB ADC38, sleep/wake GPIO36 external pullup; turn off PTT/relay and TFT before sleep; validate power circuitry first.
+- Settings: persistent preferences separate from recordings.
+- Diagnostics: USB serial and fault records.
+## Unresolved
+Full prior chat specification could not be recovered; final PCB and Git docs take precedence. Exact UI gestures, sleep timing, loop interval, ADC thresholds, storage partition, mic bias, actual board variant, boot PTT levels and library version for TFT require verification. No radio connection until dummy load / bench testing. No main merge.
