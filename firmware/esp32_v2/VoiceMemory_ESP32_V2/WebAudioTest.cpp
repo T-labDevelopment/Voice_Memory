@@ -55,12 +55,6 @@ void wav(uint8_t slot){
   VoiceStorage::closeRead(reader);
 }
 }
-bool requestedAtBoot(){
-  pinMode(Board::REC,INPUT_PULLUP);pinMode(Board::M4,INPUT_PULLUP);
-  if(digitalRead(Board::REC)!=LOW||digitalRead(Board::M4)!=LOW)return false;
-  delay(40);
-  return digitalRead(Board::REC)==LOW&&digitalRead(Board::M4)==LOW;
-}
 void begin(){
   safetyHoldOff();
   Display::begin();

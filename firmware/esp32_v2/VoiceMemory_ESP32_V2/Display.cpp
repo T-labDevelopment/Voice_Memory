@@ -21,11 +21,6 @@ QueueHandle_t frames=nullptr;TaskHandle_t task=nullptr;
 std::atomic<bool> startupReady{false};
 constexpr uint32_t SplashMs=1500;
 uint8_t rotation=DisplayOrientation::DefaultRotation;
-uint8_t rotationRequest(){
-  return DisplayOrientation::requested(digitalRead(Board::REC)==LOW,
-    digitalRead(Board::M1)==LOW,digitalRead(Board::M2)==LOW,
-    digitalRead(Board::M3)==LOW,digitalRead(Board::M4)==LOW);
-}
 struct UiCache {
   char header[41]{},time[41]{},level[41]{},note[41]{},limit[41]{},status1[41]{},status2[41]{};
   uint32_t progress=0;
@@ -121,12 +116,9 @@ void render(void*){
   for(;;)if(xQueueReceive(frames,&f,portMAX_DELAY)==pdTRUE)draw(f);
 }
 }
-void configureOrientationAtBoot(){
-  // Runs before either normal or web mode starts, while PTT outputs are LOW.
-  const uint8_t keys[]={Board::REC,Board::M1,Board::M2,Board::M3,Board::M4};
-  for(auto key:keys)pinMode(key,INPUT_PULLUP);
-  uint8_t choice=rotationRequest();
-  if(choice){delay(40);if(rotationRequest()!=choice)choice=0;}
+void configureOrientationAtBoot(uint8_t choice){
+  // BootControls supplies one validated, debounced selection.
+  if(choice!=1&&choice!=3)choice=0;
   Preferences prefs;
   rotation=DisplayOrientation::DefaultRotation;
   if(prefs.begin("voicedisp",true)){
