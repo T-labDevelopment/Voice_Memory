@@ -1,6 +1,7 @@
 #include "Board.h"
 #include "AppConfig.h"
 #include "Controller.h"
+#include "Display.h"
 #include "Service.h"
 #include "BenchConsole.h"
 #include "WebAudioTest.h"
@@ -11,6 +12,7 @@ void setup(){
   safetyBegin();Serial.begin(115200);Serial.printf("\nVoiceMemory %s\n",Board::VERSION);
   Serial.printf("Arduino ESP32 Core %d.%d.%d (recommended 4.0.0)\n",
     ESP_ARDUINO_VERSION_MAJOR,ESP_ARDUINO_VERSION_MINOR,ESP_ARDUINO_VERSION_PATCH);
+  if(!AppConfig::LegacyBench)Display::configureOrientationAtBoot();
 #if VM_WEB_AUDIO_TEST
   if(!AppConfig::LegacyBench && WebAudioTest::requestedAtBoot()){
     webAudioMode=true;WebAudioTest::begin();return;

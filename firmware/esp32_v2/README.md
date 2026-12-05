@@ -46,5 +46,8 @@ Arduino IDE 2.3.11, recommended stable ESP32 Core 4.0.0; version equality guard 
 ## v0.4.6-waveform-pilot
 [波形モニタ仕様](V0_4_6_WAVEFORM_JA.md). Real PCM envelope during REC/PLAY, no analog feedback. Build/bench pending. All prior GPIO, recording format and dependency recommendations remain.
 
-## Current: v0.4.7-web-audio-test
+## v0.4.7-web-audio-test
 [一時的なWeb音声試聴モード](V0_4_7_WEB_AUDIO_TEST_JA.md). REC+M4 at boot, read-only saved WAV, normal mode Wi-Fi off. Remove after bench verification. Build and device tests pending.
+
+## Current: v0.4.8-display-fix-pilot
+[表示方向選択とちらつき低減](V0_4_8_DISPLAY_FIX_JA.md). REC+M1 selects rotation 1; REC+M2 selects 3, persisted. Dirty-field redraw and tiled waveform. Web test retained. Build/device verification pending.
