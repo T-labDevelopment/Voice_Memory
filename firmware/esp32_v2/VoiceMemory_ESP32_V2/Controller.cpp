@@ -8,6 +8,7 @@
 #include "Display.h"
 #include "Settings.h"
 #include "Power.h"
+#include "PowerGesture.h"
 #include "KeyGestures.h"
 #include <string.h>
 namespace Controller {
@@ -16,6 +17,7 @@ enum class State { Idle,Select,RecPrep,RecSettle,RecReady,Recording,Saving,PlayP
 State state=State::Idle;
 uint32_t entered=0,txStarted=0,lastFrame=0,lastStore=0,micChanged=0;
 uint8_t prev=0,slot=0;KeyGestures::Channels channelKeys;
+PowerGesture::Hold sleepHold;
 bool loopMode=false,txAllowed=AppConfig::TxEnabledAtBoot,recJob=false,stopJob=false,afterLoop=false,failed=false;
 bool micRaw=false,micStable=false,bootKeysReleased=false,displayOk=false,storageOk=false,workerOk=false,monitorOk=false;
 uint32_t samples=0,limit=0,stored[4]{};
@@ -108,15 +110,15 @@ void update(){
   if(PttControl::txOn()&&uint32_t(now-txStarted)>=AppConfig::TxMaxMs)cancelWork("TX TIMEOUT");
   uint8_t rise=in.buttons&~prev;prev=in.buttons;
   if(!bootKeysReleased){channelKeys.reset(in.buttons>>1);if(!in.buttons)bootKeysReleased=true;rise=0;}
-  if(rise&32U){
-    if(idle()){
-      Power::update();
-      if(micRaw||micStable)message("SLEEP BLOCKED: MIC PTT");
-      else if(Power::usb()==Power::Usb::Present)message("SLEEP BLOCKED: USB");
-      else if(Power::usb()!=Power::Usb::Absent)message("SLEEP BLOCKED: USB ?");
-      else{message("RELEASE SLEEP KEY");enter(State::SleepWait);}
-    }
-    else if(state!=State::Saving&&state!=State::Fault&&state!=State::SleepWait)cancelWork("STOPPED");
+  if(sleepHold.update(now,in.buttons==32U,idle()&&bootKeysReleased,
+                      (rise&32U)!=0,AppConfig::PowerHoldMs)){
+    Power::update();
+    if(micRaw||micStable)message("SLEEP BLOCKED: MIC PTT");
+    else if(Power::usb()==Power::Usb::Present)message("SLEEP BLOCKED: USB");
+    else if(Power::usb()!=Power::Usb::Absent)message("SLEEP BLOCKED: USB ?");
+    else{message("RELEASE SLEEP KEY");enter(State::SleepWait);}
+  }else if((rise&32U)&&!idle()&&state!=State::Saving&&state!=State::Fault&&state!=State::SleepWait){
+    cancelWork("STOPPED");
   }
   if(rise&1U){
     if(idle()){message("SELECT M1-M4");enter(State::Select);}
@@ -188,7 +190,8 @@ void update(){
       if(micRaw||micStable||Power::usb()!=Power::Usb::Absent||
          Worker::busy()||PttControl::txOn()||PttControl::relayOn()){
         message("SLEEP BLOCKED");enter(State::Idle);
-      }else if(!in.buttons&&elapsed(150)){
+      }else if(in.buttons&31U){message("SLEEP CANCELLED");enter(State::Idle);}
+      else if(!in.buttons&&elapsed(150)){
         if(!Settings::flush()){message("SETTINGS ERROR");enter(State::Idle);}
         else if(!Power::sleep()){message("SLEEP ERROR");enter(State::Idle);}
       }
