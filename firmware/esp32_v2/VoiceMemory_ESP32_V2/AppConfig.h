@@ -4,6 +4,7 @@ namespace AppConfig {
 // Commissioning defaults. Do not enable on a real transmitter before bench validation.
 constexpr bool TxEnabledAtBoot=false;
 constexpr bool LegacyBench=false;
+constexpr bool AllowUsbSleepForTest=true; // temporary: permit sleep on USB power, including unknown ADC state
 constexpr uint32_t RelaySettleMs=50, RelayReleaseMs=40, TxLeadMs=120;
 constexpr uint32_t LoopGapDefaultMs=5000, LoopGapMinMs=1000, LoopGapMaxMs=60000;
 constexpr uint32_t PowerHoldMs=3000; // sleep request, not wake or stop

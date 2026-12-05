@@ -114,8 +114,7 @@ void update(){
                       (rise&32U)!=0,AppConfig::PowerHoldMs)){
     Power::update();
     if(micRaw||micStable)message("SLEEP BLOCKED: MIC PTT");
-    else if(Power::usb()==Power::Usb::Present)message("SLEEP BLOCKED: USB");
-    else if(Power::usb()!=Power::Usb::Absent)message("SLEEP BLOCKED: USB ?");
+    else if(!Power::usbSleepAllowed())message(Power::usb()==Power::Usb::Present?"SLEEP BLOCKED: USB":"SLEEP BLOCKED: USB ?");
     else{message("RELEASE SLEEP KEY");enter(State::SleepWait);}
   }else if((rise&32U)&&!idle()&&state!=State::Saving&&state!=State::Fault&&state!=State::SleepWait){
     cancelWork("STOPPED");
@@ -187,7 +186,7 @@ void update(){
     case State::Fault:PttControl::off();break;
     case State::SleepWait:
       Power::update();
-      if(micRaw||micStable||Power::usb()!=Power::Usb::Absent||
+      if(micRaw||micStable||!Power::usbSleepAllowed()||
          Worker::busy()||PttControl::txOn()||PttControl::relayOn()){
         message("SLEEP BLOCKED");enter(State::Idle);
       }else if(in.buttons&31U){message("SLEEP CANCELLED");enter(State::Idle);}

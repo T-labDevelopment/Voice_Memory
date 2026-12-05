@@ -54,12 +54,16 @@ void update(){
   if(stable<3)++stable;if(stable>=3)state=candidate;
 }
 Usb usb(){return state;}uint32_t millivolts(){return mv;}
+bool usbSleepAllowed(){return AppConfig::AllowUsbSleepForTest || state==Usb::Absent;}
 bool sleep(){
   // Controller calls only after idle, all keys released and settings flushed.
-  if(state!=Usb::Absent || !released() || PttControl::txOn() || PttControl::relayOn())return false;
-  // Reject a newly attached USB cable or uncertain ADC reading before sleeping.
-  const int64_t fresh=readUsb();
-  if(fresh<0 || fresh>AppConfig::UsbAbsentMv || !released())return false;
+  if(!usbSleepAllowed() || !released() || PttControl::txOn() || PttControl::relayOn())return false;
+  // Production policy checks a fresh USB reading. Bench override deliberately ignores USB detection.
+  if(!AppConfig::AllowUsbSleepForTest){
+    const int64_t fresh=readUsb();
+    if(fresh<0 || fresh>AppConfig::UsbAbsentMv)return false;
+  }
+  if(!released())return false;
   PttControl::off();
   if(esp_sleep_enable_ext0_wakeup(wakePin,0)!=ESP_OK)return false;
   digitalWrite(Board::TFT_BL,LOW);

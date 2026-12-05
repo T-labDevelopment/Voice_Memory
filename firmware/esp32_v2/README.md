@@ -58,5 +58,8 @@ Arduino IDE 2.3.11, recommended stable ESP32 Core 4.0.0; version equality guard 
 ## v0.4.10-power-pilot
 [電源・Deep Sleep検証](V0_4_10_POWER_PILOT_JA.md). Display direction and flicker resolved per user report. Preserve validated UI; add safe pad hold and EXT0 GPIO restoration. USB-connected sleep remains blocked. Compile and device validation pending.
 
-## Current: v0.4.11-power-hold-pilot
+## v0.4.11-power-hold-pilot
 [Power 3秒長押し](V0_4_11_POWER_HOLD_JA.md). Idle sleep request requires fresh 3-second hold then release; wake and active-operation STOP unchanged. Build/device pending.
+
+## Current: v0.4.12-usb-sleep-pilot
+[USB給電時Deep Sleep検証](V0_4_12_USB_SLEEP_JA.md). Temporary USB sleep override enabled; 3-second hold and other guards unchanged. Build/device pending.
