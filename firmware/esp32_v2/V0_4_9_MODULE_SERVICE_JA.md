@@ -9,3 +9,6 @@ https://wiki.lilygo.cc/products/t-display-series/t-display/
 https://github.com/Xinyuan-LilyGO/TTGO-T-Display
 https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html
 https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/schematic-checklist.html
+
+## 2026-12-05 追記
+ユーザー報告: 表示方向・ちらつきの解消を確認。個別の試験項目は引き続き確認する。

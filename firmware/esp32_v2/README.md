@@ -52,5 +52,8 @@ Arduino IDE 2.3.11, recommended stable ESP32 Core 4.0.0; version equality guard 
 ## v0.4.8-display-fix-pilot
 [表示方向選択とちらつき低減](V0_4_8_DISPLAY_FIX_JA.md). REC+M1 selects rotation 1; REC+M2 selects 3, persisted. Dirty-field redraw and tiled waveform. Web test retained. Build/device verification pending.
 
-## Current: v0.4.9-module-service-pilot
+## v0.4.9-module-service-pilot
 [本体ボタンによる特殊操作](V0_4_9_MODULE_SERVICE_JA.md). GPIO35 + M1/M2/M4 at startup; GPIO0 alternate only after reset in 2s window. REC reserved for recording; previous REC-based service shortcuts obsolete. Build/device pending.
+
+## Current: v0.4.10-power-pilot
+[電源・Deep Sleep検証](V0_4_10_POWER_PILOT_JA.md). Display direction and flicker resolved per user report. Preserve validated UI; add safe pad hold and EXT0 GPIO restoration. USB-connected sleep remains blocked. Compile and device validation pending.
