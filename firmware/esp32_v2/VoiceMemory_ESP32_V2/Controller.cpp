@@ -10,6 +10,7 @@
 #include "Power.h"
 #include "PowerGesture.h"
 #include "KeyGestures.h"
+#include "RecordChord.h"
 #include <string.h>
 namespace Controller {
 namespace {
@@ -18,6 +19,7 @@ State state=State::Idle;
 uint32_t entered=0,txStarted=0,lastFrame=0,lastStore=0,micChanged=0;
 uint8_t prev=0,slot=0;KeyGestures::Channels channelKeys;
 PowerGesture::Hold sleepHold;
+bool recChordLock=false;
 bool loopMode=false,txAllowed=AppConfig::TxEnabledAtBoot,recJob=false,stopJob=false,afterLoop=false,failed=false;
 bool micRaw=false,micStable=false,bootKeysReleased=false,displayOk=false,storageOk=false,workerOk=false,monitorOk=false;
 uint32_t samples=0,limit=0,stored[4]{};
@@ -116,21 +118,42 @@ void update(){
     if(micRaw||micStable)message("SLEEP BLOCKED: MIC PTT");
     else if(!Power::usbSleepAllowed())message(Power::usb()==Power::Usb::Present?"SLEEP BLOCKED: USB":"SLEEP BLOCKED: USB ?");
     else{message("RELEASE SLEEP KEY");enter(State::SleepWait);}
+  }else if((rise&32U)&&state==State::Select){
+    message("SELECT CANCELLED");enter(State::Idle);recChordLock=true;
   }else if((rise&32U)&&!idle()&&state!=State::Saving&&state!=State::Fault&&state!=State::SleepWait){
     cancelWork("STOPPED");
   }
-  if(rise&1U){
-    if(idle()){message("SELECT M1-M4");enter(State::Select);}
-    else if(state==State::Fault&&!Worker::busy()&&!micRaw&&storageOk&&workerOk&&displayOk&&monitorOk){message("READY");enter(State::Idle);}
-    else if(state!=State::Saving&&state!=State::SleepWait)cancelWork("CANCELLED");
-  }
-  const auto mode=idle()?KeyGestures::Mode::Idle:state==State::Select?KeyGestures::Mode::Select:
-    (state==State::Fault||state==State::SleepWait||state==State::Saving)?KeyGestures::Mode::Ignore:KeyGestures::Mode::Active;
-  if(bootKeysReleased){
-    const auto ev=channelKeys.update(in.buttons>>1,mode,now,AppConfig::LongPressMs);
-    if(ev.action==KeyGestures::Action::Record)startRec(ev.slot);
-    else if(ev.action==KeyGestures::Action::Play)startPlay(ev.slot,ev.loop);
-    else if(ev.action==KeyGestures::Action::Stop)cancelWork("STOPPED");
+  // REC is a held modifier, never a latched selection. Consume the entire
+  // chord through release so a recording selection cannot become playback.
+  if(recChordLock){
+    channelKeys.reset(in.buttons>>1);
+    if(!(in.buttons&31U))recChordLock=false;
+  }else if(bootKeysReleased&&(idle()||state==State::Select)&&(in.buttons&1U||state==State::Select)){
+    channelKeys.reset(in.buttons>>1);
+    const auto ev=RecordChord::evaluate(in.buttons,rise,state==State::Select);
+    if(micRaw||micStable){
+      message("RELEASE MIC / RETRY");enter(State::Idle);recChordLock=true;
+    }else if(ev.action==RecordChord::Action::Record){
+      recChordLock=true;enter(State::Idle);startRec(ev.slot);
+    }else if(ev.action==RecordChord::Action::Cancel){
+      message("SELECT CANCELLED");enter(State::Idle);recChordLock=(in.buttons&31U)!=0;
+    }else if(ev.action==RecordChord::Action::Select&&state!=State::Select){
+      message("HOLD REC + M1-M4");enter(State::Select);
+    }
+  }else{
+    if(rise&1U){
+      if(state==State::Fault&&!Worker::busy()&&!micRaw&&storageOk&&workerOk&&displayOk&&monitorOk){
+        message("READY");enter(State::Idle);
+      }else if(!idle()&&state!=State::Saving&&state!=State::SleepWait)cancelWork("CANCELLED");
+    }
+    const auto mode=idle()?KeyGestures::Mode::Idle:
+      (state==State::Fault||state==State::SleepWait||state==State::Saving||state==State::Select)?
+        KeyGestures::Mode::Ignore:KeyGestures::Mode::Active;
+    if(bootKeysReleased){
+      const auto ev=channelKeys.update(in.buttons>>1,mode,now,AppConfig::LongPressMs);
+      if(ev.action==KeyGestures::Action::Play)startPlay(ev.slot,ev.loop);
+      else if(ev.action==KeyGestures::Action::Stop)cancelWork("STOPPED");
+    }
   }
   const auto w=Worker::status();
   if(w.stage==Worker::Stage::Done)done(w);else if(Worker::busy())samples=w.samples;
@@ -139,7 +162,7 @@ void update(){
       PttControl::off();Power::update();
       if(!micRaw&&uint32_t(now-lastStore)>=1000){lastStore=now;if(!Settings::flush())message("SETTINGS ERROR");}
       break;
-    case State::Select:if(elapsed(AppConfig::ArmTimeoutMs))cancelWork("SELECT TIMEOUT");break;
+    case State::Select:if(elapsed(AppConfig::ArmTimeoutMs)){message("SELECT TIMEOUT");enter(State::Idle);recChordLock=true;}break;
     case State::RecPrep:
       if(elapsed(AppConfig::PrepTimeoutMs))cancelWork("PREP TIMEOUT");
       else if(w.stage==Worker::Stage::Ready&&!micRaw){PttControl::relay(true);enter(State::RecSettle);}
