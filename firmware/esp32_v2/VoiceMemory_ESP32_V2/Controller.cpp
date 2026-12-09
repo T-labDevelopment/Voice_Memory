@@ -66,6 +66,20 @@ void show(){
   f.loop=loopMode;f.tx=PttControl::txOn();f.relay=PttControl::relayOn();f.mic=micRaw;f.txAllowed=txAllowed;
   f.usb=Power::usb()==Power::Usb::Present;f.usbKnown=Power::usb()!=Power::Usb::Unknown;Display::post(f);
 }
+// Nonblocking diagnostic output: no ADC reads while the worker owns ADC1.
+void traceState(){
+  static char last[128]{};
+  char line[128];
+  const auto w=Worker::status();
+  snprintf(line,sizeof(line),"D M%u %s W%u P%u R%u N%lu %s",
+    unsigned(slot+1),name(state),unsigned(w.stage),unsigned(micRaw),
+    unsigned(PttControl::relayOn()),(unsigned long)(samples/8000),note);
+  if(strcmp(line,last)==0)return;
+  const size_t len=strlen(line);
+  if(Serial.availableForWrite()<int(len+2))return;
+  Serial.println(line);
+  memcpy(last,line,len+1);
+}
 void done(const Worker::Status& w){
   samples=w.samples;
   if(recJob&&w.ok){valid[slot]=true;stored[slot]=w.samples;message("SAVED");}
@@ -165,7 +179,10 @@ void update(){
     case State::Select:if(elapsed(AppConfig::ArmTimeoutMs)){message("SELECT TIMEOUT");enter(State::Idle);recChordLock=true;}break;
     case State::RecPrep:
       if(elapsed(AppConfig::PrepTimeoutMs))cancelWork("PREP TIMEOUT");
-      else if(w.stage==Worker::Stage::Ready&&!micRaw){PttControl::relay(true);enter(State::RecSettle);}
+      else if(w.stage==Worker::Stage::Ready){
+        if(micRaw||micStable)message("RELEASE MIC / WAIT");
+        else{PttControl::relay(true);message("RELAY SETTLE");enter(State::RecSettle);}
+      }
       break;
     case State::RecSettle:
       if(elapsed(AppConfig::RelaySettleMs)){if(micRaw)cancelWork("RELEASE MIC");else{message("PRESS MIC PTT");enter(State::RecReady);}}
@@ -219,6 +236,7 @@ void update(){
       }
       break;
   }
+  traceState();
   if(uint32_t(now-lastFrame)>=200){lastFrame=now;show();}
 }
 }

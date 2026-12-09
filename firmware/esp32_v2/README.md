@@ -64,5 +64,8 @@ Arduino IDE 2.3.11, recommended stable ESP32 Core 4.0.0; version equality guard 
 ## v0.4.12-usb-sleep-pilot
 [USB給電時Deep Sleep検証](V0_4_12_USB_SLEEP_JA.md). Temporary USB sleep override enabled; 3-second hold and other guards unchanged. Build/device pending.
 
-## Current: v0.4.13-rec-chord-pilot
+## v0.4.13-rec-chord-pilot
 [REC押しながらM1–M4選択](V0_4_13_REC_CHORD_JA.md). Held REC modifier, select on M press, release then MIC PTT after REC READY. Build/device pending.
+
+## Current: v0.4.14-ptt-diagnostic-pilot
+[PTT入力・録音開始診断](V0_4_14_PTT_DIAGNOSTIC_JA.md). Active-high GPIO39 retained; nonblocking serial trace and ptt command. Device/build pending.
