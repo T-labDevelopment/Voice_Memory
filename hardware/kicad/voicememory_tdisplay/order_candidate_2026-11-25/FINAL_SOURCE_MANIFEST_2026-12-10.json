@@ -1,0 +1,85 @@
+{
+  "checked_at": "2026-12-10",
+  "purpose": "Complete editable KiCad project from unchanged confirmed 2026-11-25 archive",
+  "source_archive": {
+    "path": "hardware/source-archives/tdisplay-order-candidate-2026-11-25/VoiceMemory_TDisplay-2026-11-25_003943.zip",
+    "git_blob": "186dbc828a7cc26537d6d8a5bd4d181261bb6cba",
+    "sha256_recorded": "f7561826441107d77bcbede8634250e86420abd37bfc5c8dd7e0980d2499f99b"
+  },
+  "gerber": {
+    "path": "hardware/source-archives/tdisplay-order-candidate-2026-11-25/PCB(2).zip",
+    "git_blob": "3083c4ee5f84d8d5d125c6a455c62440f1559876",
+    "sha256_recorded": "9706d5f17e36e60b10707433352e0c9b2581442dd265960f3a0328961461c91d"
+  },
+  "files": [
+    {
+      "path": "VoiceMemory_TDisplay.kicad_pcb",
+      "git_blob": "3e891bb5bf7efb5a8f9664a1bf6ef3317fd75901",
+      "bytes": 711463,
+      "crc32": "69d088e5"
+    },
+    {
+      "path": "VoiceMemory_TDisplay.kicad_sch",
+      "git_blob": "279884c7ee6f3aaaf4b6d2314271544945e4499e",
+      "bytes": 205122,
+      "crc32": "2eb15343"
+    },
+    {
+      "path": "VoiceMemory_TDisplay.kicad_pro",
+      "git_blob": "929053b6b145d762ac107ea8901e56127e6b9c75",
+      "bytes": 16777,
+      "crc32": "b82fd066"
+    },
+    {
+      "path": "VoiceMemory_TDisplay.kicad_sym",
+      "git_blob": "aad82a8d7c49928c6eacef11cde4c3cced20086b",
+      "bytes": 4632,
+      "crc32": "44b4f477"
+    },
+    {
+      "path": "Voice_Memory.kicad_sym",
+      "git_blob": "ba8b62814e6317f21933442a3bbbfef9d44c2740",
+      "bytes": 22081,
+      "crc32": "17c5381c"
+    },
+    {
+      "path": "VoiceMemory_TDisplay.pretty/Relay_Zettler_AZ8462_DIP8.kicad_mod",
+      "git_blob": "f324cd1605a5dff1d465b5de3822da00a83f70db",
+      "bytes": 3496,
+      "crc32": "959deea6"
+    },
+    {
+      "path": "VoiceMemory_TDisplay.pretty/SW_PUSH-12mm.kicad_mod",
+      "git_blob": "8e0510fc83b3b9565cd42b1b14b3307c34dac572",
+      "bytes": 2254,
+      "crc32": "37b04d19"
+    },
+    {
+      "path": "VoiceMemory_TDisplay.pretty/TTGO-T-Display.kicad_mod",
+      "git_blob": "ba5943ae35208aff459ca1f23f6e41b8be7f6cac",
+      "bytes": 4670,
+      "crc32": "b05d8d90"
+    },
+    {
+      "path": "Voice_Memory.pretty/RJ45_8P8C_THT_15.91x15.10.kicad_mod",
+      "git_blob": "208f63f5986e6890f9db7f62575468ea4617ecc9",
+      "bytes": 5401,
+      "crc32": "31f9fb54"
+    },
+    {
+      "path": "fp-lib-table",
+      "git_blob": "cfca95749a21f2ce229b65e501fd47ea9e8a5bfe",
+      "bytes": 309,
+      "crc32": "baf3d16d"
+    },
+    {
+      "path": "sym-lib-table",
+      "git_blob": "f2a91c4709178fd7f59275061084a49bd8b9a598",
+      "bytes": 301,
+      "crc32": "dd3cabc0"
+    }
+  ],
+  "verification": "Existing Git file UTF-8 byte length and CRC32 match original ZIP member metadata; exact existing blobs reused. KiCad GUI, ERC/DRC not rerun. PCB and Gerber unchanged.",
+  "kicad_design_thickness_mm": 1.6,
+  "ordered_thickness_mm_user_reported": 1.2
+}
